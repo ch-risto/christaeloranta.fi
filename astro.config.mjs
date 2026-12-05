@@ -10,9 +10,14 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://christaeloranta.fi",
+  site: "https://www.christaeloranta.fi",
   output: "server",
-  integrations: [icon(), sitemap()],
+  integrations: [
+    icon(),
+    sitemap({
+      filter: (page) => !new URL(page).pathname.startsWith("/thank-you"),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

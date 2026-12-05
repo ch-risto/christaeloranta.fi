@@ -54,5 +54,6 @@ const {
 
   document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
     observer.observe(el);
+    el.classList.add("is-pending");
   });
 </script>
