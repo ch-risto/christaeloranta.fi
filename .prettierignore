@@ -3,3 +3,17 @@
 dist
 node_modules
 .vercel
+
+# Private inputs must not enter public formatting reports
+/atelier-spec.md
+/ateljee-codex-toteutusmaarittely.md
+/docs/atelier-spec.md
+/docs/ateljee-codex-toteutusmaarittely.md
+/docs/private/
+/backups/
+/exports/
+/local-data/
+/secrets/
+/logs/
+.env
+.env.*
