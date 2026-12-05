@@ -16,11 +16,11 @@ const {
   description,
   ogTitle = title,
   ogDescription = description,
-  ogImage = "https://christaeloranta.fi/images/christaelorantajakokuva.webp",
+  ogImage = "https://www.christaeloranta.fi/images/christaelorantajakokuva.webp",
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const personSchema = getPersonSchema(canonicalUrl.toString());
+const personSchema = getPersonSchema();
 const isHomePage = Astro.url.pathname === "/";
 ---
 

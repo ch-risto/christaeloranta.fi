@@ -1,6 +1,6 @@
 # Christa Eloranta — public professional profile
 
-Canonical website: https://christaeloranta.fi/
+Canonical website: https://www.christaeloranta.fi/
 Source: public website content in https://github.com/ch-risto/christaeloranta.fi
 Language: Finnish
 
@@ -24,10 +24,10 @@ Her public timeline lists sole proprietorship from 2019, with commissioned physi
 Christa values curiosity, changing perspectives, learning, multidisciplinary collaboration, usability, technical quality, and developing solutions from concepts into real-world products. She is interested in collaborations combining technical and visual work, productization, concept design and prototyping.
 
 ## Primary sources
-- https://christaeloranta.fi/
-- https://christaeloranta.fi/about
-- https://christaeloranta.fi/contact
-- https://christaeloranta.fi/Eloranta-CV.pdf
+- https://www.christaeloranta.fi/
+- https://www.christaeloranta.fi/about
+- https://www.christaeloranta.fi/contact
+- https://www.christaeloranta.fi/Eloranta-CV.pdf
 - https://github.com/ch-risto/christaeloranta.fi
 
 This is a human-curated public summary of the website, not a substitute for the live pages or current CV. Do not infer availability, employment status, or qualifications beyond the stated information.

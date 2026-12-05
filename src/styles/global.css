@@ -84,8 +84,8 @@
   animation-delay: 300ms;
 }
 
-/* Scroll-reveal: elements start hidden; JS adds .is-visible */
-.reveal {
+/* Content stays visible unless JavaScript successfully observes it. */
+.reveal.is-pending {
   opacity: 0;
   translate: 0 28px;
   transition:
@@ -93,7 +93,7 @@
     translate 0.55s ease-out;
 }
 
-.reveal.is-visible {
+.reveal.is-pending.is-visible {
   opacity: 1;
   translate: 0 0;
 }
@@ -120,7 +120,7 @@
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  .reveal.is-pending {
     opacity: 1;
     translate: none;
     transition: none;

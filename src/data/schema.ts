@@ -1,6 +1,6 @@
 // Public, verifiable structured data for the personal website.
-export const getPersonSchema = (_url: string) => {
-  const home = "https://christaeloranta.fi/";
+export const getPersonSchema = () => {
+  const home = "https://www.christaeloranta.fi/";
   return {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -8,12 +8,17 @@ export const getPersonSchema = (_url: string) => {
     name: "Christa Eloranta",
     jobTitle: "Full Stack Developer & Designer",
     url: home,
-    image: "https://christaeloranta.fi/images/christaelorantajakokuva.webp",
-    description: "Ohjelmistokehittäjä, muotoilija ja monialainen tekijä, joka yhdistää teknisen toteutuksen ja käyttäjälähtöisen suunnittelun.",
+    image: "https://www.christaeloranta.fi/images/christaelorantajakokuva.webp",
+    description:
+      "Ohjelmistokehittäjä, muotoilija ja monialainen tekijä, joka yhdistää teknisen toteutuksen ja käyttäjälähtöisen suunnittelun.",
     knowsAbout: [
-      "Ohjelmistokehitys", "Web-kehitys", "Järjestelmäintegraatiot",
-      "UI/UX Design", "Käyttäjälähtöinen suunnittelu",
-      "Tuotteistaminen", "Hienopuusepäntyö",
+      "Ohjelmistokehitys",
+      "Web-kehitys",
+      "Järjestelmäintegraatiot",
+      "UI/UX Design",
+      "Käyttäjälähtöinen suunnittelu",
+      "Tuotteistaminen",
+      "Hienopuusepäntyö",
     ],
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "Lapin ammattikorkeakoulu" },

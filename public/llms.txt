@@ -2,14 +2,14 @@
 
 > Finnish software developer, designer and maker combining technical implementation, user-centred design, and practical product development.
 
-Canonical website: https://christaeloranta.fi/
+Canonical website: https://www.christaeloranta.fi/
 Language: Finnish (fi)
 
 ## Key pages
-- [Home](https://christaeloranta.fi/): professional introduction, software development, design and making
-- [About](https://christaeloranta.fi/about): education, professional background, entrepreneurship and approach to multidisciplinary work
-- [Contact](https://christaeloranta.fi/contact): contact information
-- [Public CV (PDF)](https://christaeloranta.fi/Eloranta-CV.pdf): downloadable résumé; check publication date before treating as current
+- [Home](https://www.christaeloranta.fi/): professional introduction, software development, design and making
+- [About](https://www.christaeloranta.fi/about): education, professional background, entrepreneurship and approach to multidisciplinary work
+- [Contact](https://www.christaeloranta.fi/contact): contact information
+- [Public CV (PDF)](https://www.christaeloranta.fi/Eloranta-CV.pdf): downloadable résumé; check publication date before treating as current
 - [Source repository](https://github.com/ch-risto/christaeloranta.fi): public source of this website
 
 ## Professional themes
@@ -18,7 +18,7 @@ Language: Finnish (fi)
 - Combining software engineering, design, craft and hands-on implementation
 
 ## Machine-readable context
-- [Expanded public profile](https://christaeloranta.fi/llms-full.txt)
-- [XML sitemap](https://christaeloranta.fi/sitemap-index.xml)
+- [Expanded public profile](https://www.christaeloranta.fi/llms-full.txt)
+- [XML sitemap](https://www.christaeloranta.fi/sitemap-index.xml)
 
 This file describes public website content, not private employment records. Verify current claims against the linked pages.

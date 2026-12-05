@@ -1,11 +1,19 @@
+# Allow search indexing and user-requested reading.
 User-agent: *
 Allow: /
 
-# OpenAI search and user-requested browsing. Training crawlers are not granted an explicit exception.
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-Sitemap: https://christaeloranta.fi/sitemap-index.xml
+# Opt out of model training and collection for training datasets.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://www.christaeloranta.fi/sitemap-index.xml
