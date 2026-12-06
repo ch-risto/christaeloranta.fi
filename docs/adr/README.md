@@ -1,12 +1,15 @@
 # Architecture decision records
 
-Classification: public. 2026-12-05.
+Classification: public. Updated 2026-12-06.
 
-Decisions start as **Proposed**. Only explicit owner acceptance changes their
-status to **Accepted**, with the approval date, scope and supporting evidence.
-Record replacements and consequences rather than silently editing history.
+The owner conditionally accepted gate A on 2026-12-06: the architecture and full
+implementation plan. The private ADRs record the exact accepted principles,
+conditions and remaining implementation details. This is not acceptance of
+hosted integrations, provider contracts, subscriptions or production release.
+M0 maintenance is the first explicitly authorized implementation increment.
 
-Full phase-0 ADR proposals are currently local private materials. No webshop
-architecture or service purchase has been accepted through this research task.
-Publish only reviewed technical decisions that contain no private requirements,
+Record the approval date, scope, conditions and supporting evidence. Mark only
+decisions actually accepted by the owner as accepted; retain proposed status for
+unapproved details. Record replacements and consequences without rewriting history.
+Publish only reviewed technical decisions without private requirements,
 commercial details or sensitive security findings.

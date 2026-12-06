@@ -1,13 +1,13 @@
 # Implementation gates
 
-Classification: public. Proposed; awaiting owner approval. 2026-12-06.
+Classification: public. Full plan conditionally accepted, 2026-12-06.
 
 The complete implementation plan and requirements are private. This public
 outline records the review process and does not replace the approved scope.
 
 | Stage                     | Gate                                                                                                             |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 0 Research                | Document evidence, alternatives, assumptions and unresolved checks; stop for owner review                        |
+| 0 Research                | Closed after conditional owner acceptance of gate A on 2026-12-06                                                |
 | 1 Foundation              | Approved architecture; verified runtime, managed identity, data access, environments and test infrastructure     |
 | 2 Public content          | Preserve website identity, server rendering and accessible interfaces                                            |
 | 3–8 Functional increments | Small reviewable changes, business-critical consistency/authorization tests and private traceability             |
@@ -18,7 +18,7 @@ plan. A later stage's safety prerequisites must exist before dependent operation
 are enabled. No real payment flow is published as a partial demo.
 
 Every increment updates status, ADRs, traceability, actual test evidence and the
-next concrete task. Proposed architecture is not implementation authorization.
+next concrete task. M0 implementation is authorized; foundation acceptance and production release remain separate.
 
 The final review distinguishes gate A (conditional architecture and plan), gate B
 (verified technical foundation in an approved test environment) and gate C

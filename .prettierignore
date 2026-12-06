@@ -10,6 +10,7 @@ node_modules
 /docs/atelier-spec.md
 /docs/ateljee-codex-toteutusmaarittely.md
 /docs/private/
+/docs/private.zip
 /backups/
 /exports/
 /local-data/
@@ -17,3 +18,9 @@ node_modules
 /logs/
 .env
 .env.*
+
+# Generated compatibility-research outputs; keep research source checked
+/research/cloudflare-poc/.fixture/
+/research/cloudflare-poc/.bundle/
+/research/cloudflare-poc/.wrangler/
+/research/cloudflare-poc/.evidence/

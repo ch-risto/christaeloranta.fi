@@ -1,30 +1,25 @@
-# Architecture review
+# Application architecture
 
-Classification: public. Status: proposed, awaiting owner approval. 2026-12-05.
+Classification: public. Conditionally accepted by the owner, 2026-12-06.
 
-The existing Astro, TypeScript and Tailwind website remains the starting point.
-The review compares extending it with managed services against managed commerce
-platforms and open-source commerce engines. A provider recommendation is not a
-purchase, migration or implementation authorization.
+The approved direction is one modular Astro application for the existing personal
+website and Atelier. The target uses Cloudflare Workers, Supabase PostgreSQL and
+primary Storage in the EU, Supabase Auth with TOTP, Stripe Checkout and Resend.
+The primary domain data path is pg through Hyperdrive with query caching disabled
+and restricted database roles. Cloudflare Cron wakes a durable PostgreSQL
+inbox/outbox. Images is conditional on hosted image-processing verification.
 
-The proposed direction keeps server-rendered pages, reuses existing components,
-isolates business rules from presentation and delegates authentication, payments
-and infrastructure to maintained services. Authorization is enforced on the
-server for every protected resource. Sensitive operations require transactional
-consistency, retry handling and auditable state changes.
+Server-rendered pages reuse the current components and design system. Business
+rules stay in ordinary TypeScript; runtime-specific connections remain small.
+Every protected resource requires server authorization. Transactions, retries
+and reconciliation preserve business consistency.
 
-```mermaid
-flowchart LR
-  Visitor[Public visitor] --> Website[Existing Astro website]
-  Authorized[Authorized user] --> Protected[Protected server routes]
-  Website --> Server[Server-side application]
-  Protected --> Server
-  Server --> Data[Managed data services]
-  Server --> Payments[Hosted payment service]
-  Server --> Messages[Transactional email service]
-```
+EU storage does not make global Workers processing EU-only. Provider agreements,
+transfers, regions, recovery and hosted integration tests remain acceptance gates.
+Vercel is the fallback if the foundation fails those gates; two production
+architectures will not be built in parallel.
 
-This diagram is a proposal, not deployed infrastructure. The complete comparison,
-domain model and implementation plan are private research materials described in
-[the documentation map](README.md). See [ADR protocol](adr/README.md) and
-[implementation status](implementation-status.md) before resuming work.
+M0 updates the current Vercel application's toolchain only. It does not activate
+the target architecture. The owner separately approves services, charges, DNS,
+production release and merging into main. Full requirements, costs and operational
+details remain private; see [documentation](README.md) and [status](implementation-status.md).

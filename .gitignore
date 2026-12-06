@@ -22,6 +22,7 @@ pnpm-debug.log*
 
 # Private project documentation
 /docs/private/
+/docs/private.zip
 
 # Environment variables
 .env

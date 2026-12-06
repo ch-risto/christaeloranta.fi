@@ -20,17 +20,20 @@ Read docs/README.md for the documentation map and classification.
 
 ## Current approval gate
 
-Phase 0 is research and documentation only. Architecture proposals and ADRs are
-not approved decisions. Do not start phase 1, change dependencies or infrastructure,
-or activate external services before explicit owner approval of the architecture
-and implementation plan. A research PR does not grant implementation approval.
+On 2026-12-06 the owner conditionally accepted gate A: the architecture and full
+implementation plan. Phase 0 is closed. M0 maintenance is explicitly authorized
+as a separate reviewable change, preserving the current Vercel hosting.
+Phase 1 follows M0 acceptance; gate B requires actual foundation verification.
+Gate C, service activation, every new paid service, production changes, DNS and
+merging into main still require their respective explicit owner approval.
 
 Separately authorized compatibility and dependency experiments may run only in
 isolated research copies without production credentials. They do not change the
-application's dependency manifest, lockfile, runtime or deployment configuration.
+application's dependency manifest, lockfile, runtime or deployment configuration;
+the separately approved M0 change may update the application's toolchain.
 Keep three approvals distinct: A, conditional architecture and plan; B, verified
 technical foundation in an approved test environment; C, complete-scope production
-release. A proposed maintenance change is not its implementation or release approval.
+release. M0 implementation approval is not its acceptance or release approval.
 
 ## Public repository and private material
 
@@ -55,6 +58,7 @@ credentials, customer data and unsafe artifacts. Never use git add . blindly.
 - Consider SEO, GEO and progressive enhancement.
 - Avoid unnecessary abstractions and overengineering.
 - Do not introduce paid services without approval.
+- Do not change global Node/npm/fnm, PATH or shell settings without approval.
 
 ## Workflow
 

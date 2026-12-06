@@ -2,11 +2,13 @@
 
 Classification: public. Updated 2026-12-06.
 
-Phase 0 is an architecture review. Implementation and paid services await explicit
-owner approval. No proposal in these documents is an accepted decision.
-An explicitly authorized local compatibility experiment is documented in
-[research/cloudflare-poc](../research/cloudflare-poc/README.md); it does not
-approve the architecture or change the current website runtime.
+Gate A was conditionally accepted by the owner on 2026-12-06, including the full
+implementation plan. Phase 0 is closed. M0 maintenance is authorized as a separate
+reviewable change while preserving the existing Vercel hosting. Foundation
+acceptance (gate B), service activation, paid subscriptions and production
+release (gate C) remain separate approvals. The earlier local experiment under
+[research/cloudflare-poc](../research/cloudflare-poc/README.md) is historical
+research, not a deployed foundation.
 
 | Document                                                    | Purpose                                          |
 | ----------------------------------------------------------- | ------------------------------------------------ |

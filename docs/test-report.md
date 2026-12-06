@@ -54,3 +54,30 @@ Its full formatting check failed; the earlier baseline count above is historical
 The five public Markdown files changed in this final review passed a separate
 formatting check. The updated isolated candidate passed normal locked install
 and npm scripts after correcting its formatter setup and using a neutral path.
+
+## M0 maintenance verification
+
+Gate A was conditionally accepted by the owner on 2026-12-06. M0 implementation
+is authorized; its acceptance, foundation verification and production release
+remain separate. Historical phase-0 results above are not M0 test results.
+
+The current M0 source passed a normal locked install in the project working tree
+and an isolated public-source export, using Node 24.23.0/npm 11.21.3. The export
+passed npm lint, format:check, typecheck (30 files, zero diagnostics) and build.
+The Vercel output targets nodejs24.x. Ten local routes, 21 asset requests and the
+actual generated fetch handler for the SSR page passed. No form was submitted.
+
+Three prerendered pages retained visible text, canonical/SEO/schema data,
+images and form fields compared with the earlier build. Six static resources,
+including CV and sitemap files, were byte-identical. Expected generator-version
+and icon symbol/title markup changes are excluded from the visible-text
+comparison; screen-reader behavior and visual appearance remain unverified.
+The browser access host was unavailable. The local handler harness does not
+certify hosted Vercel routing or external form delivery.
+
+Dependency findings and residual-risk review remain private. Generated output
+was checked for private paths and known private literals; this heuristic does
+not replace review. Global manager and shell settings were not changed. The
+Linux CI result must belong to this maintenance revision; an older main run or
+research-copy test is not a substitute. Exact revision evidence stays private
+and the repository's commit checks identify the remote run when available.
