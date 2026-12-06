@@ -27,3 +27,11 @@ maintenance change precedes webshop foundation work. Local experiments and
 provider fixtures do not satisfy hosted integration gates. Interface prototypes
 are reviewed before their corresponding implementation increment; every interface
 does not need final design approval before foundation work.
+
+## Current maintenance sequence
+
+M0 was owner-approved, merged and verified on the existing Vercel production
+site. M1 existing-site maintenance is authorized as a separate PR, followed by
+owner review and an explicit release decision. Next come 1A existing-site
+Cloudflare migration, 1B webshop foundation, gate B, then webshop increments.
+M1 authorization does not start either foundation stage or approve its services.

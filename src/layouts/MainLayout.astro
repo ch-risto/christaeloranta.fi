@@ -27,8 +27,13 @@ const {
   ogTitle={ogTitle}
   ogDescription={ogDescription}
 >
+  <a class="skip-link" href="#main-content">
+    Siirry sisältöön
+  </a>
   <Header headerColor={headerColor} />
   <main
+    id="main-content"
+    tabindex="-1"
     class={`grow w-full mx-auto flex flex-col items-center justify-start ${offsetHeader ? 'pt-16 md:pt-20' : ''}`}
   >
     <slot />

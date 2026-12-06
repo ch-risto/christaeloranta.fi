@@ -4,13 +4,14 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
   headerColor?: 'transparent' | 'light' | 'brand';
 }
 
-const { title, description } = Astro.props as Props;
+const { title, description, noindex = false } = Astro.props as Props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex={noindex}>
   <main class="grow w-full mx-auto flex flex-col items-center justify-center gap-8 mb-8">
     <slot />
   </main>

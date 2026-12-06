@@ -1,5 +1,42 @@
 @import 'tailwindcss';
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-primary);
+  color: var(--color-brand);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content {
+  scroll-margin-top: 6rem;
+}
+
+#main-content:focus-visible {
+  outline: 2px solid var(--color-brand-highlight);
+  outline-offset: -2px;
+}
+
+#form-status:focus-visible {
+  outline: 2px solid var(--color-brand-highlight);
+  outline-offset: 4px;
+}
+
+/* Long form values and link text must reflow within a narrow column. */
+form,
+input,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @theme {
   --color-surface-primary: #fcf9f2;
   --color-surface-secondary: #f6f3ec;

@@ -6,58 +6,6 @@ interface Props {
 const { id = 'accordion-flush' } = Astro.props as Props;
 ---
 
-<div
-  {id}
-  data-accordion="collapse"
-  data-active-classes="bg-neutral-primary text-heading"
-  data-inactive-classes="text-body"
-  class="max-w-5xl w-full mx-auto shadow-sm rounded-sm"
->
+<div {id} class="max-w-5xl w-full mx-auto shadow-sm rounded-sm">
   <slot />
 </div>
-
-<script>
-  // Custom accordion handler - only one item open at a time
-  document.addEventListener('click', (e) => {
-    const clickTarget = e.target;
-    if (!(clickTarget instanceof Element)) return;
-
-    const button = clickTarget.closest('[data-accordion-target]');
-    if (!button) return;
-
-    const targetId = button.getAttribute('data-accordion-target');
-    if (!targetId) return;
-
-    const targetElement = document.querySelector<HTMLElement>(targetId);
-    if (!targetElement) return;
-
-    const isCurrentlyHidden = targetElement.classList.contains('hidden');
-
-    // Close all other accordion items in this accordion
-    const accordionId = button.closest('[data-accordion]')?.id;
-    if (accordionId) {
-      const accordion = document.getElementById(accordionId);
-      const allButtons = accordion?.querySelectorAll('[data-accordion-target]');
-
-      allButtons?.forEach((btn) => {
-        const btnTargetId = btn.getAttribute('data-accordion-target');
-        if (!btnTargetId) return;
-
-        const btnTarget = document.querySelector<HTMLElement>(btnTargetId);
-        if (btnTarget && btnTarget !== targetElement) {
-          btnTarget.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    // Toggle current item
-    if (isCurrentlyHidden) {
-      targetElement.classList.remove('hidden');
-      button.setAttribute('aria-expanded', 'true');
-    } else {
-      targetElement.classList.add('hidden');
-      button.setAttribute('aria-expanded', 'false');
-    }
-  });
-</script>

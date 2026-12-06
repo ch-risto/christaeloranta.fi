@@ -20,23 +20,23 @@ Read docs/README.md for the documentation map and classification.
 
 ## Current approval gate
 
-On 2026-12-06 the owner conditionally accepted gate A: the architecture and full
-implementation plan. Phase 0 is closed. M0 maintenance is explicitly authorized
-as a separate reviewable change, preserving the current Vercel hosting.
-M0 was technically accepted under the owner's final-check conditions on
-2026-12-06. Merge and production release remain unapproved. Phase 1 must not
-start from that acceptance alone; the current task stops at merge readiness.
-Gate B requires actual foundation verification.
-Gate C, service activation, every new paid service, production changes, DNS and
-merging into main still require their respective explicit owner approval.
+On 2026-12-06 the owner conditionally accepted gate A and the complete plan.
+Phase 0 is closed. The owner separately approved M0 PR #2, its merge and the
+existing Vercel production release. M0 was released and verified at `7a839a5`.
+The owner then authorized M1 existing-site maintenance on
+`maintenance/m1-site-quality`. M1 must stop at its own reviewable PR; its merge
+and production release require separate approval.
 
-Separately authorized compatibility and dependency experiments may run only in
-isolated research copies without production credentials. They do not change the
-application's dependency manifest, lockfile, runtime or deployment configuration;
-the separately approved M0 change may update the application's toolchain.
-Keep three approvals distinct: A, conditional architecture and plan; B, verified
-technical foundation in an approved test environment; C, complete-scope production
-release. M0 technical acceptance is not merge or release approval.
+Gate B (verified technical foundation) and gate C (complete webshop release)
+remain open. After M1 review/release, the planned sequence is 1A existing-site
+Cloudflare migration, then 1B webshop foundation, gate B and functional increments.
+Do not start Cloudflare migration or webshop implementation from M1 authorization.
+DNS changes, repository settings, new services/subscriptions and private-document
+repository creation remain outside the approved task.
+
+Research uses isolated copies without production credentials. Keep architecture,
+foundation acceptance and release approvals distinct. Preserve the existing
+website and do not send real contact messages without explicit approval.
 
 ## Public repository and private material
 

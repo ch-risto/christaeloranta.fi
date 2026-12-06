@@ -1,6 +1,12 @@
 ---
 import Button from '../ui/Button.astro';
 import Input from './Input.astro';
+import {
+  contactEndpoint,
+  contactAccessKey,
+  contactSubject,
+  contactRedirect,
+} from '../../lib/contact';
 ---
 
 <div class="w-full max-w-5xl flex flex-col gap-8 items-center mb-8 mx-auto">
@@ -9,18 +15,28 @@ import Input from './Input.astro';
   </h3>
   <form
     id="contact-form"
+    action={contactEndpoint}
+    method="post"
     class="w-full max-w-3xl mx-auto flex flex-col gap-2.5"
   >
+    <input type="hidden" name="access_key" value={contactAccessKey} />
+    <input type="hidden" name="subject" value={contactSubject} />
+    <input type="hidden" name="redirect" value={contactRedirect} />
     <input
-      type="hidden"
-      name="access_key"
-      value="b962d591-a929-4cc3-9adb-baf3c47419ae"
+      type="checkbox"
+      name="botcheck"
+      class="hidden"
+      tabindex="-1"
+      aria-hidden="true"
+      autocomplete="off"
     />
     <Input
       type="text"
       label="Nimi"
       name="name"
       placeholder="Essi Esimerkki"
+      maxLength={100}
+      autocomplete="name"
       required
     />
     <Input
@@ -28,6 +44,8 @@ import Input from './Input.astro';
       label="Sähköposti"
       name="email"
       placeholder="essi.esimerkki@example.com"
+      maxLength={254}
+      autocomplete="email"
       required
     />
     <Input
@@ -35,46 +53,101 @@ import Input from './Input.astro';
       label="Viesti"
       name="message"
       placeholder="Kirjoita viestisi tähän..."
+      maxLength={5000}
       required
     />
-    <Button type="submit"> Submit </Button>
+    <p
+      id="form-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      tabindex="-1"
+    ></p>
+    <Button type="submit" class="disabled:opacity-60 disabled:cursor-wait">
+      Lähetä viesti
+    </Button>
+    <p class="text-sm text-content-tertiary mt-2">
+      Viestin välittää Web3Forms. Älä lähetä arkaluonteisia tietoja. Voit myös
+      kirjoittaa osoitteeseen eloranta.christa@gmail.com.
+    </p>
   </form>
 </div>
 
 <script>
+  import {
+    sendContact,
+    validateContact,
+    unconfirmedMessage,
+    type ContactValues,
+  } from '../../lib/contact';
   const form = document.getElementById('contact-form') as HTMLFormElement;
 
   if (form) {
+    // Native HTML validation remains the no-JS fallback. With JavaScript,
+    // accessible Finnish field errors replace browser-specific validation UI.
+    const status = form.querySelector<HTMLElement>('#form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    let submitting = false;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
+      if (submitting) return;
       const formData = new FormData(form);
-      const object = Object.fromEntries(formData.entries());
-      const json = JSON.stringify(object);
-
-      try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: json,
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-          form.reset();
-          window.location.href = '/thank-you';
+      const fields = ['name', 'email', 'message'] as const;
+      const values = Object.fromEntries(
+        fields.map((name) => [name, String(formData.get(name) ?? '').trim()]),
+      ) as ContactValues;
+      const errors = validateContact(values);
+      for (const name of fields) {
+        const field = form.elements.namedItem(name) as
+          HTMLInputElement | HTMLTextAreaElement;
+        const error = form.querySelector<HTMLElement>(`#${name}-error`)!;
+        error.textContent = errors[name] ?? '';
+        error.hidden = !errors[name];
+        if (errors[name]) {
+          field.setAttribute('aria-invalid', 'true');
+          field.setAttribute('aria-describedby', error.id);
         } else {
-          console.error('Web3Forms API virhe:', data);
-          alert('Lähetys epäonnistui: ' + (data.message || 'Tuntematon virhe'));
+          field.removeAttribute('aria-invalid');
+          field.removeAttribute('aria-describedby');
         }
-      } catch (error) {
-        console.error('Verkkovirhe:', error);
-        alert('Verkkovirhe. Tarkista internetyhteys ja yritä uudelleen.');
+      }
+      const firstInvalid = fields.find((name) => errors[name]);
+      if (firstInvalid) {
+        status.textContent = 'Tarkista merkityt kentät. Viestiä ei lähetetty.';
+        (form.elements.namedItem(firstInvalid) as HTMLElement).focus();
+        return;
+      }
+      if (formData.has('botcheck')) {
+        status.textContent = unconfirmedMessage;
+        status.focus();
+        return;
+      }
+      submitting = true;
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      button.textContent = 'Lähetetään…';
+      status.textContent = 'Viestiä lähetetään. Odota hetki.';
+      let confirmed = false;
+      try {
+        const result = await sendContact(values);
+        if (result.ok) {
+          confirmed = true;
+          status.textContent = 'Viesti lähetetty. Siirrytään kiitossivulle.';
+          button.textContent = 'Lähetetty';
+          window.location.assign('/thank-you');
+        } else {
+          status.textContent = result.message;
+          status.focus();
+        }
+      } finally {
+        if (!confirmed) {
+          submitting = false;
+          button.disabled = false;
+          button.textContent = 'Lähetä viesti';
+          form.removeAttribute('aria-busy');
+        }
       }
     });
+    form.noValidate = true;
   }
 </script>

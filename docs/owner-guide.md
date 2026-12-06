@@ -4,9 +4,11 @@ Classification: public. 2026-12-06.
 
 Start with [implementation status](implementation-status.md) and obtain the
 owner-approved private specification and decision brief. Gate A and the complete
-plan are conditionally accepted; M0's final technical acceptance is recorded.
-Merge/release approval remains separate. The next existing-site maintenance
-scope is prepared but not implemented; foundation work must not start yet.
+plan are conditionally accepted. M0 PR #2 was approved, merged and its Vercel
+production release verified. M1 is a separate existing-site maintenance PR;
+review it and explicitly approve its release before merging. Web3Forms remains
+browser-based by the owner's scope decision; a same-origin sender needs its own
+decision. Foundation work must not start yet.
 
 Record the acceptance date, scope and any requested changes in the internal ADRs.
 Actual operating instructions will be written against implemented interfaces and
