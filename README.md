@@ -64,3 +64,16 @@ proposes weekly compatible dependency updates; major updates remain separate.
 Security updates are not put in the weekly version-update group. Repository
 security-update settings must be verified separately; config alone does not
 enable them. Review update PRs and run the same checks before merging.
+
+Run `npm run build` followed by `npm test` for the bounded contact-provider
+fixture and built-output regressions. Tests use fictitious data and never send
+external messages. `.gitattributes` keeps text checkouts in LF format, including
+on Windows; no global Git or fnm configuration change is needed.
+
+The current form uses Web3Forms directly from the browser, including a native
+POST fallback. Its browser validation, timeout and honeypot are not server-side
+abuse guarantees. A same-origin sender is a separate approved scope decision.
+Astro supplies hash-based CSP for static HTML and SSR; `vercel.json` adds hosting
+headers, including header-only frame protection for the three prerendered pages.
+When changing prerendered routes, keep that route matcher and its tests in sync.
+The existing hosting-managed HTTPS/HSTS policy is preserved.

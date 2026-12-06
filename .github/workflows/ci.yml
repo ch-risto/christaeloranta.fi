@@ -57,3 +57,6 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Regression tests against built output
+        run: npm test

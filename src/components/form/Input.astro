@@ -6,6 +6,9 @@ interface Props {
   placeholder?: string;
   required?: boolean;
   error?: string;
+  value?: string;
+  maxLength?: number;
+  autocomplete?: string;
 }
 
 const {
@@ -15,6 +18,9 @@ const {
   placeholder = '',
   required = false,
   error = '',
+  value = '',
+  maxLength,
+  autocomplete,
 } = Astro.props as Props;
 
 const borderClasses = error
@@ -36,9 +42,12 @@ const baseInputClasses = `
       name={name}
       placeholder={placeholder}
       required={required}
+      maxlength={maxLength}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={error ? `${name}-error` : undefined}
       class={baseInputClasses + borderClasses}
       rows="4"
-    />
+    >{value}</textarea>
   ) : (
     <input
       id={name}
@@ -46,12 +55,15 @@ const baseInputClasses = `
       name={name}
       placeholder={placeholder}
       required={required}
+      value={value}
+      maxlength={maxLength}
+      autocomplete={autocomplete}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={error ? `${name}-error` : undefined}
       class={baseInputClasses + borderClasses}
     />
   )}
-  {error && (
-    <p class="text-red-500 text-sm" id={`${name}-error`}>
-      {error}
-    </p>
-  )}
+  <p class="text-brand-highlight text-sm" id={`${name}-error`} hidden={!error}>
+    {error}
+  </p>
 </div>
