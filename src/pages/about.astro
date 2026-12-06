@@ -1,17 +1,17 @@
 ---
 export const prerender = true;
-import Content from "../components/layout/Content.astro";
-import Hero from "../components/ui/Hero.astro";
-import MainLayout from "../layouts/MainLayout.astro";
-import TimelineAccordion from "../components/ui/TimelineAccordion.astro";
-import TimelineAccordionItem from "../components/ui/TimelineAccordionItem.astro";
-import Tag from "../components/ui/Tag.astro";
-import TwoColumns from "../components/ui/TwoColumns.astro";
+import Content from '../components/layout/Content.astro';
+import Hero from '../components/ui/Hero.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import TimelineAccordion from '../components/ui/TimelineAccordion.astro';
+import TimelineAccordionItem from '../components/ui/TimelineAccordionItem.astro';
+import Tag from '../components/ui/Tag.astro';
+import TwoColumns from '../components/ui/TwoColumns.astro';
 
-import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
 
-import omakuva from "../assets/images/omakuva.jpg";
+import omakuva from '../assets/images/omakuva.jpg';
 ---
 
 <MainLayout
@@ -27,10 +27,11 @@ import omakuva from "../assets/images/omakuva.jpg";
       <Tag additionalClass="reveal">luova</Tag>
       <Tag additionalClass="reveal">utelias</Tag>
     </Fragment>
-    <Fragment slot="title"
-      ><span class="text-brand-highlight italic">Christa</span><br
-      />Eloranta</Fragment
-    >
+    <Fragment slot="title">
+      <span class="text-brand-highlight italic">Christa</span>
+      <br />
+      Eloranta
+    </Fragment>
     <Fragment slot="description">
       Tieto- ja viestintätekniikan insinööri, taiteen kandidaatti, puuseppä,
       sisustaja, baarimestari, koodari, käsityöläinen, suunnittelija,
@@ -78,19 +79,15 @@ import omakuva from "../assets/images/omakuva.jpg";
       </Fragment>
     </TwoColumns>
 
-    <div
-      class="flex flex-col w-full max-w-4xl mx-auto gap-6 items-start justify-center"
-    >
-      <h2
-        class="text-3xl text-content-primary font-serif-secondary italic ml-0 reveal max-w-2xl"
-      >
-        Uniikki yhdistelmä erilaista osaamista, <span
-          class="text-brand-highlight">kykyä nähdä asiat monesta kulmasta</span
-        > sekä resilienssiä kohdata muutoksia
+    <div class="flex flex-col w-full max-w-4xl mx-auto gap-6 items-start justify-center">
+      <h2 class="text-3xl text-content-primary font-serif-secondary italic ml-0 reveal max-w-2xl">
+        Uniikki yhdistelmä erilaista osaamista,{' '}
+        <span class="text-brand-highlight">
+          kykyä nähdä asiat monesta kulmasta
+        </span>{' '}
+        sekä resilienssiä kohdata muutoksia
       </h2>
-      <p
-        class="max-w-2xl mb-8 reveal font-sans-secondary text-content-tertiary tracking-tight leading-6 md:leading-7"
-      >
+      <p class="max-w-2xl mb-8 reveal font-sans-secondary text-content-tertiary tracking-tight leading-6 md:leading-7">
         Rönsyilevältä näyttävä polku kertoo kroonisesta uteliaisuudesta,
         monipuolisuudesta, kyvystä innostua herkästi sekä uskalluksesta
         heittäytyä. Yhdistävänä tekijänä ratkaisujen kehittäminen,
@@ -103,9 +100,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="worker-in-front-of-a-computer-monitor-svgrepo-com"
           title="Web-kehittäjä"
           highlights={{
-            arkkitehtuurit: "technical",
-            tuotteistaminen: "design",
-            kommunikaatio: "soft",
+            arkkitehtuurit: 'technical',
+            tuotteistaminen: 'design',
+            kommunikaatio: 'soft',
           }}
         >
           <p>
@@ -124,9 +121,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="graduate-cap-svgrepo-com"
           title="Tieto- ja viestintätekniikan insinööri (AMK)"
           highlights={{
-            ohjelmointi: "technical",
-            systemaattisuus: "metaskill",
-            omaksumiskyky: "metaskill",
+            ohjelmointi: 'technical',
+            systemaattisuus: 'metaskill',
+            omaksumiskyky: 'metaskill',
           }}
         >
           <p>
@@ -144,9 +141,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="graduate-cap-svgrepo-com"
           title="Hienopuuseppä"
           highlights={{
-            materiaalituntemus: "technical",
-            tarkkuus: "metaskill",
-            pitkäjänteisyys: "metaskill",
+            materiaalituntemus: 'technical',
+            tarkkuus: 'metaskill',
+            pitkäjänteisyys: 'metaskill',
           }}
         >
           <p>
@@ -164,9 +161,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="productivity-ability-talent-productive-svgrepo-com"
           title="Tmi Christa Eloranta"
           highlights={{
-            konseptointi: "design",
-            projektinhallinta: "soft",
-            itseohjautuvuus: "metaskill",
+            konseptointi: 'design',
+            projektinhallinta: 'soft',
+            itseohjautuvuus: 'metaskill',
           }}
         >
           <p>
@@ -184,9 +181,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="graduate-cap-svgrepo-com"
           title="Taiteen kandidaatti"
           highlights={{
-            käyttäjäymmärrys: "design",
-            visuaalisuus: "design",
-            hahmottamiskyky: "metaskill",
+            käyttäjäymmärrys: 'design',
+            visuaalisuus: 'design',
+            hahmottamiskyky: 'metaskill',
           }}
         >
           <p>
@@ -204,9 +201,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="cocktails-cocktail-svgrepo-com"
           title="Ura ravintola-alalla"
           highlights={{
-            paineensietokyky: "metaskill",
-            tiimityö: "soft",
-            asiakaskohtaaminen: "soft",
+            paineensietokyky: 'metaskill',
+            tiimityö: 'soft',
+            asiakaskohtaaminen: 'soft',
           }}
         >
           <p>
@@ -226,9 +223,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="graduate-cap-svgrepo-com"
           title="Sisustaja"
           highlights={{
-            tilasuunnittelu: "design",
-            toteutus: "technical",
-            huolellisuus: "metaskill",
+            tilasuunnittelu: 'design',
+            toteutus: 'technical',
+            huolellisuus: 'metaskill',
           }}
         >
           <p>
@@ -248,9 +245,9 @@ import omakuva from "../assets/images/omakuva.jpg";
           icon="graduate-cap-svgrepo-com"
           title="Baarimestari"
           highlights={{
-            johtaminen: "soft",
-            laadunvalvonta: "technical",
-            konseptointi: "design",
+            johtaminen: 'soft',
+            laadunvalvonta: 'technical',
+            konseptointi: 'design',
           }}
         >
           <p>
@@ -291,8 +288,8 @@ import omakuva from "../assets/images/omakuva.jpg";
           hahmottaminen vaatii monipuolisuutta ja laatikoiden välillä
           seikkailua. Juuri sitä, mitä moniosaaja, multipotentialite,
           generalisti, renessanssi-ihminen,
-          <span class="font-serif-secondary bold">tuuliviiri</span> - rakkaalla lapsella
-          on monta nimeä - tarjoaa.
+          <span class="font-serif-secondary bold">tuuliviiri</span> - rakkaalla
+          lapsella on monta nimeä - tarjoaa.
         </p>
       </Fragment>
       <Fragment slot="column2">

@@ -1,18 +1,18 @@
 ---
 export const prerender = true;
-import Hero from "../components/ui/Hero.astro";
-import MainLayout from "../layouts/MainLayout.astro";
-import ContactForm from "../components/form/ContactForm.astro";
-import Content from "../components/layout/Content.astro";
-import Tag from "../components/ui/Tag.astro";
-import Button from "../components/ui/Button.astro";
-import Accordion from "../components/ui/Accordion.astro";
-import AccordionItem from "../components/ui/AccordionItem.astro";
+import Hero from '../components/ui/Hero.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import ContactForm from '../components/form/ContactForm.astro';
+import Content from '../components/layout/Content.astro';
+import Tag from '../components/ui/Tag.astro';
+import Button from '../components/ui/Button.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import AccordionItem from '../components/ui/AccordionItem.astro';
 
-import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
 
-import christa from "../assets/images/ChristaEloranta.jpg";
+import christa from '../assets/images/ChristaEloranta.jpg';
 ---
 
 <!-- Etusivu - / -->
@@ -27,39 +27,36 @@ import christa from "../assets/images/ChristaEloranta.jpg";
       <Tag additionalClass="reveal">design</Tag>
       <Tag additionalClass="reveal">käsityöt</Tag>
     </Fragment>
-    <Fragment slot="title"
-      >Jonkin sortin <span class="text-brand-highlight italic">Tuuliviiri</span
-      ></Fragment
-    >
+    <Fragment slot="title">
+      Jonkin sortin <span class="text-brand-highlight italic">Tuuliviiri</span>
+    </Fragment>
     <Fragment slot="description">
       Monipuolisuus ja laatikoiden ulkopuolella viihtyminen (ja toisaalta vähän
       jokaiseen laatikkoon sopiminen) luovat pohjan toimiville, ihmisille
-      tehdyille ratkaisuille</Fragment
-    >
+      tehdyille ratkaisuille
+    </Fragment>
     <Fragment slot="additional-content">
       <div class="flex flex-row gap-2">
-        <Button variant="primary" href="#contact-form">Ota yhteyttä</Button>
+        <Button variant="primary" href="#contact-form">
+          Ota yhteyttä
+        </Button>
       </div>
     </Fragment>
   </Hero>
   <Content>
-    <div
-      class="flex md:flex-row flex-col w-full max-w-6xl mx-auto gap-8 items-center justify-center bg-surface-secondary p-4"
-    >
-      <div
-        class="max-w-lg justify-center mx-auto bg-surface-primary/80 rounded-lg md:p-8 p-4 shadow-md order-2 md:order-1"
-      >
+    <div class="flex md:flex-row flex-col w-full max-w-6xl mx-auto gap-8 items-center justify-center bg-surface-secondary p-4">
+      <div class="max-w-lg justify-center mx-auto bg-surface-primary/80 rounded-lg md:p-8 p-4 shadow-md order-2 md:order-1">
         <h2 class="text-3xl font-serif italic mb-4 reveal">
           Full-stack developer, designer & maker
         </h2>
         <p class="text-content-primary reveal">
-          <span class="font-serif-secondary text-2xl pr-1 text-brand-highlight"
-            >Moikka!</span
-          >
-          Olen Christa Eloranta, monipuolinen tekijä, utelias kyseenalaistaja ja rajapintoja
-          yhdistelevä generalisti. Parhaimmillani olen siltana idean ja tuotteen välissä,
-          ratkaisemassa sitä, miten visiot tuodaan konkreettisiksi, toimiviksi ja
-          kauniiksi kokonaisuuksiksi.
+          <span class="font-serif-secondary text-2xl pr-1 text-brand-highlight">
+            Moikka!
+          </span>
+          Olen Christa Eloranta, monipuolinen tekijä, utelias kyseenalaistaja ja
+          rajapintoja yhdistelevä generalisti. Parhaimmillani olen siltana idean
+          ja tuotteen välissä, ratkaisemassa sitä, miten visiot tuodaan
+          konkreettisiksi, toimiviksi ja kauniiksi kokonaisuuksiksi.
         </p>
         <p class="font-serif-secondary text-xl reveal pt-4">
           Toimivimmat ratkaisut syntyvät yhdistämällä monipuolisesti erilaisia
@@ -67,22 +64,26 @@ import christa from "../assets/images/ChristaEloranta.jpg";
         </p>
         <div class="flex flex-col justify-start items-start mt-4 gap-2">
           <Button variant="textLink" href="/Eloranta-CV.pdf" target="_blank">
-            <Icon name="file-cv-svgrepo-com" />CV
+            <Icon name="file-cv-svgrepo-com" />
+            CV
           </Button>
           <Button
             variant="textLink"
             href="https://www.linkedin.com/in/christa-eloranta/"
           >
-            <Icon name="linkedin-161-svgrepo-com" />LinkedIn
+            <Icon name="linkedin-161-svgrepo-com" />
+            LinkedIn
           </Button>
           <Button
             variant="textLink"
             href="https://www.instagram.com/christaeloranta/"
           >
-            <Icon name="instagram-svgrepo-com" />Instagram
+            <Icon name="instagram-svgrepo-com" />
+            Instagram
           </Button>
           <Button variant="textLink" href="https://github.com/ch-risto">
-            <Icon name="github-142-svgrepo-com" />GitHub
+            <Icon name="github-142-svgrepo-com" />
+            GitHub
           </Button>
         </div>
       </div>
@@ -95,17 +96,13 @@ import christa from "../assets/images/ChristaEloranta.jpg";
       </div>
     </div>
 
-    <div
-      class="flex flex-col md:flex-row items-center justify-center gap-8 reveal-group max-w-6xl mx-auto w-full"
-    >
+    <div class="flex flex-col md:flex-row items-center justify-center gap-8 reveal-group max-w-6xl mx-auto w-full">
       <div class="bg-brand p-8 rounded-2xl text-surface-primary reveal">
         <Icon
           name="code-tech-dev-svgrepo-com"
           class="md:h10 h-8 md:w-10 w-8 mb-4"
         />
-        <h2
-          class="text-2xl font-serif-secondary bold text-heading-primary mb-4"
-        >
+        <h2 class="text-2xl font-serif-secondary bold text-heading-primary mb-4">
           Ohjelmistokehitys
         </h2>
         <p class="max-w-lg">
@@ -139,9 +136,7 @@ import christa from "../assets/images/ChristaEloranta.jpg";
           yhdistettynä insinööriyteen on yksi suurimmista vahvuuksistani.
         </p>
       </div>
-      <div
-        class="bg-brand-highlight p-8 rounded-2xl text-surface-primary reveal"
-      >
+      <div class="bg-brand-highlight p-8 rounded-2xl text-surface-primary reveal">
         <Icon
           name="carpentry-svgrepo-com"
           class="md:h10 h-8 md:w-10 w-8 mb-4"
@@ -164,21 +159,28 @@ import christa from "../assets/images/ChristaEloranta.jpg";
             variant="textLink"
             class="text-surface-primary hover:text-surface-primary! inline-flex underline p-0 md:p-0"
             href="https://www.instagram.com/christaeloranta/"
-            ><Icon name="instagram-svgrepo-com" />Instagramista</Button
-          > tai <Button
+          >
+            <Icon name="instagram-svgrepo-com" />
+            Instagramista
+          </Button>{' '}
+          tai{' '}
+          <Button
             variant="textLink"
             class="text-surface-primary hover:text-surface-primary! inline-flex underline p-0 md:p-0"
             href="https://archive.christaeloranta.fi"
-            target="_blank">arkistoidulta verkkosivulta</Button
-          >.
+            target="_blank"
+          >
+            arkistoidulta verkkosivulta
+          </Button>
+          .
         </p>
       </div>
     </div>
     <Accordion>
       <AccordionItem itemId="accordion-flush-1">
-        <Fragment slot="title"
-          >Mitä tarkoitat sanoessasi, että olet tuuliviiri?</Fragment
-        >
+        <Fragment slot="title">
+          Mitä tarkoitat sanoessasi, että olet tuuliviiri?
+        </Fragment>
         <Fragment slot="answer">
           <p>
             Tuuliviiriys on jotain, mitä minulle on sanottu paljon. Ei siksi,
@@ -199,9 +201,9 @@ import christa from "../assets/images/ChristaEloranta.jpg";
         </Fragment>
       </AccordionItem>
       <AccordionItem itemId="accordion-flush-4">
-        <Fragment slot="title"
-          >Ovatko sivustolla olevat kuosit sinun suunnittelemiasi?</Fragment
-        >
+        <Fragment slot="title">
+          Ovatko sivustolla olevat kuosit sinun suunnittelemiasi?
+        </Fragment>
         <Fragment slot="answer">
           <p>
             Ovat. Lapin yliopistossa opiskelin sisustus- ja tekstiilimuotoilua
@@ -216,13 +218,15 @@ import christa from "../assets/images/ChristaEloranta.jpg";
         <Fragment slot="title">Miten sinuun saa parhaiten yhteyden?</Fragment>
         <Fragment slot="answer">
           <p>
-            Yhteystietoni löytyvät <Button
+            Yhteystietoni löytyvät{' '}
+            <Button
               variant="textLink"
               href="/contact"
               class="inline-flex py-0! px-1!"
             >
-              yhteystietojen sivulta</Button
-            >.
+              yhteystietojen sivulta
+            </Button>
+            .
           </p>
           <p class="mt-2">
             Minulle voi matalalla kynnyksellä huudella Instagramissa tai

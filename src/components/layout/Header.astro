@@ -1,10 +1,8 @@
 ---
-import Button from "../ui/Button.astro";
+import Button from '../ui/Button.astro';
 ---
 
-<header
-  class="sticky md:fixed top-0 left-0 w-full z-50 bg-surface-secondary/95 md:bg-surface-secondary/75 md:backdrop-blur-sm"
->
+<header class="sticky md:fixed top-0 left-0 w-full z-50 bg-surface-secondary/95 md:bg-surface-secondary/75 md:backdrop-blur-sm">
   <nav class="relative w-full py-2">
     <div class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
       <a
@@ -33,32 +31,40 @@ import Button from "../ui/Button.astro";
             <span class="hamburger-line hamburger-line-bottom"></span>
           </span>
         </summary>
-        <ul
-          class="absolute top-full right-0 w-45 rounded-b-sm bg-surface-secondary pr-4 py-2 shadow-md flex flex-col gap-1 items-end"
-        >
+        <ul class="absolute top-full right-0 w-45 rounded-b-sm bg-surface-secondary pr-4 py-2 shadow-md flex flex-col gap-1 items-end">
           <li>
-            <Button href="/" variant="navLink">Etusivu</Button>
+            <Button href="/" variant="navLink">
+              Etusivu
+            </Button>
           </li>
           <li>
-            <Button href="/about" variant="navLink">Minusta</Button>
+            <Button href="/about" variant="navLink">
+              Minusta
+            </Button>
           </li>
           <li>
-            <Button href="/contact" variant="navLink">Ota yhteyttä</Button>
+            <Button href="/contact" variant="navLink">
+              Ota yhteyttä
+            </Button>
           </li>
         </ul>
       </details>
 
-      <ul
-        class="hidden md:flex md:flex-wrap items-center gap-3 md:ml-auto w-auto"
-      >
+      <ul class="hidden md:flex md:flex-wrap items-center gap-3 md:ml-auto w-auto">
         <li>
-          <Button href="/" variant="navLink">Etusivu</Button>
+          <Button href="/" variant="navLink">
+            Etusivu
+          </Button>
         </li>
         <li>
-          <Button href="/about" variant="navLink">Minusta</Button>
+          <Button href="/about" variant="navLink">
+            Minusta
+          </Button>
         </li>
         <li>
-          <Button href="/contact" variant="navLink">Ota yhteyttä</Button>
+          <Button href="/contact" variant="navLink">
+            Ota yhteyttä
+          </Button>
         </li>
       </ul>
     </div>

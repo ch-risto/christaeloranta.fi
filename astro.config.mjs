@@ -1,21 +1,21 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig } from 'astro/config';
 
-import tailwindcss from "@tailwindcss/vite";
-import icon from "astro-icon";
+import tailwindcss from '@tailwindcss/vite';
+import icon from 'astro-icon';
 
-import vercel from "@astrojs/vercel";
+import vercel from '@astrojs/vercel';
 
-import sitemap from "@astrojs/sitemap";
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.christaeloranta.fi",
-  output: "server",
+  site: 'https://www.christaeloranta.fi',
+  output: 'server',
   integrations: [
     icon(),
     sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith("/thank-you"),
+      filter: (page) => !new URL(page).pathname.startsWith('/thank-you'),
     }),
   ],
   vite: {
