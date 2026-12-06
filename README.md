@@ -50,8 +50,8 @@ Run from the project root:
 | `npm run typecheck`    | Check Astro and TypeScript           |
 
 Prettier automatically discovers `prettier.config.mjs`. Private documentation and
-generated research outputs are excluded from quality checks; research source
-remains checked. Do not copy `.env`, private documents or hosting credentials into
+local archived research outputs are excluded from quality checks. Historical PoC
+source stays in the research commit rather than this release. Do not copy `.env`, private documents or hosting credentials into
 isolated test copies or public build inputs.
 
 On Windows, npm adds ancestor `node_modules/.bin` directories to script PATH.

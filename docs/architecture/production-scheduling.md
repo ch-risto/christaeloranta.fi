@@ -1,6 +1,7 @@
 # Scheduling review
 
-Classification: public. Proposed. 2026-12-06.
+Classification: public. Principle conditionally accepted; algorithm details await
+implementation and verification. 2026-12-06.
 
 The proposed scheduling component is deterministic and independent of UI,
 database access and the system clock. Estimates must expose their assumptions,

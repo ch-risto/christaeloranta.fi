@@ -1,8 +1,9 @@
 # Provider and platform research
 
-Classification: public. 2026-12-06. All choices remain proposed.
+Classification: public. 2026-12-06. Historical research; the selected direction
+is conditionally accepted in [the architecture overview](../architecture.md).
 
-Phase 0 compares the existing Astro stack with managed commerce platforms and
+Phase 0 compared the existing Astro stack with managed commerce platforms and
 open-source engines, separately from infrastructure choices. The full evaluation,
 cost scenarios, maintenance estimates and recommendation are private materials
 listed in [the documentation map](../README.md).

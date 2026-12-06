@@ -1,6 +1,7 @@
 # Operations principles
 
-Classification: public. Proposed. 2026-12-06.
+Classification: public. Operational principles conditionally accepted; implementation
+and recovery verification remain open. 2026-12-06.
 
 Managed services reduce infrastructure work, while application security updates,
 business consistency and incident response remain maintainer responsibilities.

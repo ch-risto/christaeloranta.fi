@@ -42,3 +42,6 @@ pnpm-debug.log*
 # Local operational material (source, migrations and lockfiles stay tracked)
 /secrets/
 /logs/
+
+# Historical experiment stays on its research commit, outside the M0 release tree
+/research/cloudflare-poc/

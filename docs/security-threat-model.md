@@ -1,6 +1,7 @@
 # Public security principles
 
-Classification: public. Proposed design principles. 2026-12-06.
+Classification: public. Design principles conditionally accepted; implementation
+and security verification remain open. 2026-12-06.
 
 Security assumes the source code and endpoint structure are public. Enforce
 authentication and resource authorization on the server, validate all untrusted

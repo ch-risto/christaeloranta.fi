@@ -13,7 +13,7 @@ Public source can serve as a professional portfolio. Security must hold with
 public code, known endpoints and known architecture. Visibility does not replace
 authentication, authorization, privacy controls or maintenance.
 
-The proposed long-term model is public application source plus a separate private
+The owner accepted the long-term model in principle: public source plus a separate private
 documentation repository and encrypted independent backup. It is not created or
 connected yet. The owner must approve storage, access and agent provisioning.
 Alternatives remain local private files with independent backup, an explicitly

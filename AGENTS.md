@@ -23,7 +23,10 @@ Read docs/README.md for the documentation map and classification.
 On 2026-12-06 the owner conditionally accepted gate A: the architecture and full
 implementation plan. Phase 0 is closed. M0 maintenance is explicitly authorized
 as a separate reviewable change, preserving the current Vercel hosting.
-Phase 1 follows M0 acceptance; gate B requires actual foundation verification.
+M0 was technically accepted under the owner's final-check conditions on
+2026-12-06. Merge and production release remain unapproved. Phase 1 must not
+start from that acceptance alone; the current task stops at merge readiness.
+Gate B requires actual foundation verification.
 Gate C, service activation, every new paid service, production changes, DNS and
 merging into main still require their respective explicit owner approval.
 
@@ -33,7 +36,7 @@ application's dependency manifest, lockfile, runtime or deployment configuration
 the separately approved M0 change may update the application's toolchain.
 Keep three approvals distinct: A, conditional architecture and plan; B, verified
 technical foundation in an approved test environment; C, complete-scope production
-release. M0 implementation approval is not its acceptance or release approval.
+release. M0 technical acceptance is not merge or release approval.
 
 ## Public repository and private material
 

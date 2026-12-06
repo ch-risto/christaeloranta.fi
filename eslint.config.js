@@ -12,10 +12,7 @@ export default [
       'node_modules/**', // Riippuvuudet
       '.vercel/**', // Vercelin mahdolliset lokaalit välimuistit
       'docs/private/**',
-      'research/cloudflare-poc/.fixture/**',
-      'research/cloudflare-poc/.bundle/**',
-      'research/cloudflare-poc/.wrangler/**',
-      'research/cloudflare-poc/.evidence/**',
+      'research/cloudflare-poc/**',
     ],
   },
 

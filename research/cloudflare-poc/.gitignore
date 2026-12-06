@@ -1,6 +1,0 @@
-.fixture/
-.evidence/
-.bundle/
-.wrangler/
-.dev.vars*
-node_modules/

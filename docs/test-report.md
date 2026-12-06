@@ -34,7 +34,7 @@ No remote CI result is claimed. Research does not certify the unreleased webshop
 or WCAG compliance.
 
 The separately authorized Cloudflare experiment is recorded in its
-[README](../research/cloudflare-poc/README.md). Local workerd checks cover the
+[archived README](https://github.com/ch-risto/christaeloranta.fi/blob/f2f9ced/research/cloudflare-poc/README.md). Local workerd checks cover the
 Astro build/SSR, nine existing routes and the bounded compatibility probes.
 Provider HTTP fixtures are distinguished from real loopback PostgreSQL and
 cryptographic checks. This is additional research evidence, not a hosted
@@ -87,3 +87,21 @@ Maintenance source revision `b4b4ff1` passed the new
 version verification, normal locked install, formatting, lint, typecheck and
 build all succeeded. This is current M0 evidence, not the historical main run.
 The following documentation-only result record does not change application inputs.
+
+## Final owner review of M0
+
+The owner reported completing the visual review and confirmed that project-local
+fnm selection and npm dev work normally. The agent then verified Node 24.23.0 /
+npm 11.21.3 from the normal login shell's fnm installation. The installed project
+version was present and the default remained unchanged. No reinstall, portable Node, PATH
+override or global configuration change was used for these final checks.
+Normal npm ci, lint, format:check, typecheck and build all passed in the project.
+The visual review is owner-performed evidence, not an automated browser or WCAG test.
+
+The full comparison with main includes the earlier public governance and approval
+documents. The optional local Cloudflare experiment is retained in research
+history and excluded from the final release tree; application formatting remains
+mechanical. Private requirements, evidence and local archives remain untracked.
+M0 technical acceptance follows the owner's stated final-check condition;
+merge, production release and foundation implementation are not authorized.
+The latest reviewed commit's CI is identified on the pull request.

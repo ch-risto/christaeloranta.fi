@@ -1,13 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": [
-    "dist",
-    ".vercel",
-    "docs/private",
-    "research/cloudflare-poc/.fixture",
-    "research/cloudflare-poc/.bundle",
-    "research/cloudflare-poc/.wrangler",
-    "research/cloudflare-poc/.evidence"
-  ]
+  "exclude": ["dist", ".vercel", "docs/private", "research/cloudflare-poc"]
 }

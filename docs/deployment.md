@@ -19,3 +19,16 @@ Conditional architecture approval, technical-foundation acceptance and productio
 release are separate gates. Existing DNS authority is preserved; a hosting
 proposal does not imply a nameserver change. Review interface prototypes at the
 corresponding stage while retaining the existing website and public URLs.
+
+For M0, merging into the configured production branch can trigger the existing
+Vercel Git integration automatically. Treat merge approval as a release decision;
+this task grants neither. The current site has no commerce database migration.
+Before an approved merge, identify the retained known-good production deployment
+and the account's rollback option. Recovery restores that deployment, verifies the
+public site and reconciles the Git change through a reviewed revert if needed.
+
+M0 targets Vercel Node 24.x through the package engine range and generated function
+configuration. Local/CI use the exact project pin; Vercel manages runtime patch
+versions. Verify the approved production deployment separately from local/preview
+builds. [Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+and [rollback procedure](https://vercel.com/docs/instant-rollback).

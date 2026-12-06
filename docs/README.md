@@ -6,9 +6,10 @@ Gate A was conditionally accepted by the owner on 2026-12-06, including the full
 implementation plan. Phase 0 is closed. M0 maintenance is authorized as a separate
 reviewable change while preserving the existing Vercel hosting. Foundation
 acceptance (gate B), service activation, paid subscriptions and production
-release (gate C) remain separate approvals. The earlier local experiment under
-[research/cloudflare-poc](../research/cloudflare-poc/README.md) is historical
-research, not a deployed foundation.
+release (gate C) remain separate approvals. The earlier local
+[compatibility experiment](https://github.com/ch-risto/christaeloranta.fi/blob/f2f9ced/research/cloudflare-poc/README.md)
+is retained in its research commit, outside the M0 release tree. It is not a
+deployed foundation.
 
 | Document                                                    | Purpose                                          |
 | ----------------------------------------------------------- | ------------------------------------------------ |
