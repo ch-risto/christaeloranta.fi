@@ -123,7 +123,7 @@ test('sitemap excludes thank-you and retains public pages; CV is unchanged', asy
 
 test('hosting-wide headers cover prerender and SSR paths without changing HSTS', async () => {
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));
-  assert.equal(config.headers.length, 2);
+  assert.equal(config.headers.length, 3);
   assert.equal(config.headers[0].source, '/(.*)');
   const headers = Object.fromEntries(
     config.headers[0].headers.map(({ key, value }) => [
@@ -132,8 +132,13 @@ test('hosting-wide headers cover prerender and SSR paths without changing HSTS',
     ]),
   );
   const cspHeader = config.headers[1];
-  assert.equal(cspHeader.source, '/:page(about|contact)?');
+  assert.equal(cspHeader.source, '/:page(about|contact)');
   assert.match(cspHeader.headers[0].value, /frame-ancestors 'none'/);
+  // The host did not match '/' with an optional named route parameter.
+  // Root therefore needs an explicit rule, separate from the SSR policy.
+  const rootCsp = config.headers.find((rule) => rule.source === '/');
+  assert.ok(rootCsp, 'the prerendered home page has an explicit header rule');
+  assert.equal(rootCsp.headers[0].value, cspHeader.headers[0].value);
   assert.match(
     ssrResponse.headers.get('content-security-policy'),
     /frame-ancestors 'none'/,

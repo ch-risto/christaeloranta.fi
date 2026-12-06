@@ -28,10 +28,19 @@ The local browser fixture confirmed Finnish field errors, loading/disabled state
 retained values after provider errors/malformed responses/timeouts, and navigation
 to thank-you only after explicit fixture success. The private fixture intercepts
 browser fetch and native form action locally; that instrumentation is not shipped.
-No real message was sent. The native no-JS form submission, screen-reader use,
-cross-browser behavior and real provider delivery remain manual checks; they
-are not claimed as passed. Hosted headers are checked separately from local
-configuration and SSR response tests.
+The native no-JS POST and local fixture redirect also passed; reloading the
+thank-you page did not request resubmission. JavaScript was restored afterward.
+No real message was sent. Screen-reader use, cross-browser behavior and real
+provider delivery remain manual checks; they are not claimed as passed.
+
+Authenticated preview inspection confirmed the static-page header policy and
+the complete SSR CSP with hashes, frame protection and general security headers.
+It also identified a missing home-page header from an optional route matcher;
+an explicit root rule now covers it. Preview feedback injection is blocked by
+the site's CSP; the application policy is not widened for that optional toolbar.
+Normal HTTP probes were redirected to hosting authentication and are not
+represented as application passes. Preview noindex and hosting-managed HSTS
+are distinguished from the application's own indexing and header configuration.
 
 The historical reports below retain their original scope and limitations.
 
