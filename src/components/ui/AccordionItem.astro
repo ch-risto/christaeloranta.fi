@@ -9,18 +9,14 @@ const headingId = `${itemId}-heading`;
 const bodyId = `${itemId}-body`;
 ---
 
-<h2 id={headingId}>
-  <button
-    type="button"
-    class="group flex items-center justify-between w-full py-5 text-lg rtl:text-right border-b border-default gap-3 bg-surface-primary p-6 hover:cursor-pointer hover:underline aria-expanded:underline aria-expanded:text-brand"
-    data-accordion-target={`#${bodyId}`}
-    aria-expanded={isOpen ? 'true' : 'false'}
-    aria-controls={bodyId}
-  >
-    <slot name="title" />
+<details class="group" name="site-questions" open={isOpen}>
+  <summary class="flex list-none items-center justify-between w-full py-5 text-lg rtl:text-right border-b border-default gap-3 bg-surface-primary p-6 cursor-pointer hover:underline group-open:underline group-open:text-brand [&::-webkit-details-marker]:hidden">
+    <h2 id={headingId}>
+      <slot name="title" />
+    </h2>
     <svg
       data-accordion-icon
-      class="w-5 h-5 shrink-0 rotate-0 transition-transform duration-200 group-aria-expanded:rotate-180"
+      class="w-5 h-5 shrink-0 rotate-0 transition-transform duration-200 group-open:rotate-180"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       width="24"
@@ -36,10 +32,10 @@ const bodyId = `${itemId}-body`;
         d="m5 15 7-7 7 7"
       ></path>
     </svg>
-  </button>
-</h2>
-<div id={bodyId} class={isOpen ? '' : 'hidden'} aria-labelledby={headingId}>
-  <div class="py-5 px-8 border-b border-default text-body text-content-tertiary font-sans-secondary tracking-tight leading-6 bg-surface-primary">
-    <slot name="answer" />
+  </summary>
+  <div id={bodyId} aria-labelledby={headingId}>
+    <div class="py-5 px-8 border-b border-default text-body text-content-tertiary font-sans-secondary tracking-tight leading-6 bg-surface-primary">
+      <slot name="answer" />
+    </div>
   </div>
-</div>
+</details>

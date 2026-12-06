@@ -1,4 +1,41 @@
-# Phase 0 verification
+# Verification record
+
+## Release and maintenance update, 2026-12-06
+
+M0 PR #2 was merged at `7a839a5` with explicit owner release approval. Main's
+[Linux CI](https://github.com/ch-risto/christaeloranta.fi/actions/runs/47660588448)
+passed. The current Vercel production deployment was verified Ready with Node
+24.x. Public pages, images/fonts, CV, canonical data and sitemap passed bounded
+HTTP checks; the empty form was inspected without sending a message. The prior
+working production deployment remained an eligible rollback target. The owner
+performed the earlier M0 visual review; it is not an automated accessibility test.
+
+M1 removes GA, adds a native POST fallback and accessible Finnish form states,
+keeps the existing browser-side sender by explicit owner scope decision, adds
+CSP/security headers, native accordion controls, a skip link and thank-you
+noindex. Server-side form validation and abuse enforcement remain deferred.
+No replacement service or production M1 release is included.
+
+Local Node 24.23.0/npm 11.21.3 locked installation and normal lint, format,
+typecheck/build checks are recorded for this change. Thirteen bounded regression
+tests cover provider failures/timeouts/invalid responses, input bounds, built
+HTML/SSR CSP hashes, resources, form markup, native accordion, SEO and CV.
+Fixtures do not prove external message delivery or provider-side spam controls.
+
+Native Chrome checks confirmed the skip link's next focus target, accordion
+keyboard operation with and without JavaScript, and sampled reflow at 320 px.
+The local browser fixture confirmed Finnish field errors, loading/disabled state,
+retained values after provider errors/malformed responses/timeouts, and navigation
+to thank-you only after explicit fixture success. The private fixture intercepts
+browser fetch and native form action locally; that instrumentation is not shipped.
+No real message was sent. The native no-JS form submission, screen-reader use,
+cross-browser behavior and real provider delivery remain manual checks; they
+are not claimed as passed. Hosted headers are checked separately from local
+configuration and SSR response tests.
+
+The historical reports below retain their original scope and limitations.
+
+## Phase 0 and M0 pre-release history
 
 Classification: public. 2026-12-06. Baseline commit: `13a2d5d`.
 
