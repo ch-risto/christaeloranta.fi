@@ -2,13 +2,14 @@
 
 Classification: public. Updated 2026-12-06. Research baseline: `13a2d5d`.
 
-| Work                                                      | Status                                                        |
-| --------------------------------------------------------- | ------------------------------------------------------------- |
-| Phase 0 research and documentation                        | Delivered for owner review, with verification limits recorded |
-| Architecture and provider decisions                       | Proposed; no owner acceptance recorded                        |
-| Permanent private documentation storage                   | Proposed; not provisioned                                     |
-| Phase 1 and webshop application code                      | Not started; blocked by the explicit approval gate            |
-| External services, production, DNS, visibility, licensing | No changes made by this research task                         |
+| Work                                                      | Status                                                          |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| Phase 0 research and documentation                        | Delivered for owner review, with verification limits recorded   |
+| Separately authorized local Cloudflare compatibility PoC  | Completed on an isolated research branch; see experiment README |
+| Architecture and provider decisions                       | Proposed; no owner acceptance recorded                          |
+| Permanent private documentation storage                   | Proposed; not provisioned                                       |
+| Phase 1 and webshop application code                      | Not started; blocked by the explicit approval gate              |
+| External services, production, DNS, visibility, licensing | No changes made by this research task                           |
 
 Full findings and acceptance proposals are local private documents described in
 [the documentation map](README.md). Their absence from a clone is expected, not
@@ -33,3 +34,12 @@ and private documentation model. Record acceptance with its scope/date before
 any implementation. Then recheck current Git state, security prerequisites and
 the approved phase-1 compatibility tests. Do not merge this research branch or
 deploy to production automatically.
+
+The owner separately authorized a local compatibility experiment before final
+architecture approval. Its source is under
+[research/cloudflare-poc](../research/cloudflare-poc/README.md), with an isolated
+fixture and package lockfile. Root application source, configuration, dependency
+manifest and lockfile remain unchanged. No paid service or remote deployment was
+activated. Hosted integrations remain unverified; detailed owner-specific
+comparisons and risk findings are private. The experiment is not phase 1 or a
+webshop implementation.

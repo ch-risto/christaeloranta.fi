@@ -28,7 +28,15 @@ Dependency/security evidence and specific findings are retained privately.
 
 All 21 new public Markdown files passed the installed Prettier check. Local
 Markdown links passed validation and `git diff --check` reported no whitespace
-errors. The public change set contains documentation and ignore rules only;
+errors. That documentation-stage change set contains documentation and ignore rules only;
 application code, configuration, dependencies and lockfile were not changed.
 No remote CI result is claimed. Research does not certify the unreleased webshop
 or WCAG compliance.
+
+The separately authorized Cloudflare experiment is recorded in its
+[README](../research/cloudflare-poc/README.md). Local workerd checks cover the
+Astro build/SSR, nine existing routes and the bounded compatibility probes.
+Provider HTTP fixtures are distinguished from real loopback PostgreSQL and
+cryptographic checks. This is additional research evidence, not a hosted
+integration, rollout or security certification. The earlier baseline report
+above remains a record of the preceding documentation stage.

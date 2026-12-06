@@ -1,9 +1,12 @@
 # Project documentation
 
-Classification: public. Updated 2026-12-05.
+Classification: public. Updated 2026-12-06.
 
 Phase 0 is an architecture review. Implementation and paid services await explicit
 owner approval. No proposal in these documents is an accepted decision.
+An explicitly authorized local compatibility experiment is documented in
+[research/cloudflare-poc](../research/cloudflare-poc/README.md); it does not
+approve the architecture or change the current website runtime.
 
 | Document                                                    | Purpose                                          |
 | ----------------------------------------------------------- | ------------------------------------------------ |
