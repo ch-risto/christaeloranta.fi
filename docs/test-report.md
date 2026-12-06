@@ -80,4 +80,10 @@ was checked for private paths and known private literals; this heuristic does
 not replace review. Global manager and shell settings were not changed. The
 Linux CI result must belong to this maintenance revision; an older main run or
 research-copy test is not a substitute. Exact revision evidence stays private
-and the repository's commit checks identify the remote run when available.
+and the repository's commit checks identify the remote run.
+
+Maintenance source revision `b4b4ff1` passed the new
+[Linux CI run](https://github.com/ch-risto/christaeloranta.fi/actions/runs/47652967439):
+version verification, normal locked install, formatting, lint, typecheck and
+build all succeeded. This is current M0 evidence, not the historical main run.
+The following documentation-only result record does not change application inputs.
