@@ -25,6 +25,13 @@ not approved decisions. Do not start phase 1, change dependencies or infrastruct
 or activate external services before explicit owner approval of the architecture
 and implementation plan. A research PR does not grant implementation approval.
 
+Separately authorized compatibility and dependency experiments may run only in
+isolated research copies without production credentials. They do not change the
+application's dependency manifest, lockfile, runtime or deployment configuration.
+Keep three approvals distinct: A, conditional architecture and plan; B, verified
+technical foundation in an approved test environment; C, complete-scope production
+release. A proposed maintenance change is not its implementation or release approval.
+
 ## Public repository and private material
 
 This repository is public. Keep full requirements, internal plans, cost models,

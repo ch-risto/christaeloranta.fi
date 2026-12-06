@@ -43,3 +43,10 @@ manifest and lockfile remain unchanged. No paid service or remote deployment was
 activated. Hosted integrations remain unverified; detailed owner-specific
 comparisons and risk findings are private. The experiment is not phase 1 or a
 webshop implementation.
+
+The final phase-0 review is prepared for an owner decision. Existing private
+documents record the current conditional proposal, remaining risks, a separate
+maintenance change and gates A/B/C. All ADRs remain Proposed. Further dependency
+experiments used isolated copies only; the root application and historical PoC
+dependency files remain unchanged. No new remote CI run or provider integration
+is claimed. Research evidence and the full decision table remain private.

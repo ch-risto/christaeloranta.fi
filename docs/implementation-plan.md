@@ -19,3 +19,11 @@ are enabled. No real payment flow is published as a partial demo.
 
 Every increment updates status, ADRs, traceability, actual test evidence and the
 next concrete task. Proposed architecture is not implementation authorization.
+
+The final review distinguishes gate A (conditional architecture and plan), gate B
+(verified technical foundation in an approved test environment) and gate C
+(complete agreed scope and explicit production release). A separately reviewed
+maintenance change precedes webshop foundation work. Local experiments and
+provider fixtures do not satisfy hosted integration gates. Interface prototypes
+are reviewed before their corresponding implementation increment; every interface
+does not need final design approval before foundation work.

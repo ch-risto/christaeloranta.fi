@@ -40,3 +40,17 @@ Provider HTTP fixtures are distinguished from real loopback PostgreSQL and
 cryptographic checks. This is additional research evidence, not a hosted
 integration, rollout or security certification. The earlier baseline report
 above remains a record of the preceding documentation stage.
+
+The final review also tested an updated toolchain in isolated copies and
+investigated the Windows command-wrapper and formatter configuration behavior.
+These are research candidates, not updates applied to the application. An
+existing successful Linux CI run was inspected read-only; it does not certify
+the new candidate. Current DNS was sampled read-only. Browser and production
+HTTP limitations remain recorded privately. Hosted identity, payment, storage
+and recovery checks remain explicit foundation/release gates.
+
+The final unchanged-dependency export passed direct lint, typecheck and build.
+Its full formatting check failed; the earlier baseline count above is historical.
+The five public Markdown files changed in this final review passed a separate
+formatting check. The updated isolated candidate passed normal locked install
+and npm scripts after correcting its formatter setup and using a neutral path.

@@ -14,3 +14,8 @@ operations. Do not assume an application rollback safely rolls back new data.
 
 Account-specific deployment procedures will be finalized privately after the
 architecture is accepted; see [implementation status](implementation-status.md).
+
+Conditional architecture approval, technical-foundation acceptance and production
+release are separate gates. Existing DNS authority is preserved; a hosting
+proposal does not imply a nameserver change. Review interface prototypes at the
+corresponding stage while retaining the existing website and public URLs.
