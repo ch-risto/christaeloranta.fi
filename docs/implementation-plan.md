@@ -18,7 +18,8 @@ plan. A later stage's safety prerequisites must exist before dependent operation
 are enabled. No real payment flow is published as a partial demo.
 
 Every increment updates status, ADRs, traceability, actual test evidence and the
-next concrete task. M0 implementation is authorized; foundation acceptance and production release remain separate.
+next concrete task. M0 and M1 were separately released; foundation acceptance and
+the Cloudflare rollout remain separate approvals.
 
 The final review distinguishes gate A (conditional architecture and plan), gate B
 (verified technical foundation in an approved test environment) and gate C
@@ -31,7 +32,15 @@ does not need final design approval before foundation work.
 ## Current maintenance sequence
 
 M0 was owner-approved, merged and verified on the existing Vercel production
-site. M1 existing-site maintenance is authorized as a separate PR, followed by
-owner review and an explicit release decision. Next come 1A existing-site
-Cloudflare migration, 1B webshop foundation, gate B, then webshop increments.
-M1 authorization does not start either foundation stage or approve its services.
+site. M1 PR #4 was separately approved and released at `b0ff14c` after owner
+manual review and release checks. Phase 1A is now authorized locally: migrate the
+portfolio, retain M1 behavior, exercise real workerd in local/CI tests and prepare
+a protected hosted-test procedure. Stop at a reviewable PR. External deployment,
+credentials, services, migration merge and production routing need new approval.
+
+Phase 1B webshop foundation remains unstarted. Its scope includes a bounded
+decision on whether the contact form can share the planned Resend integration.
+Retain browser Web3Forms during 1A. Any future replacement needs server validation,
+request limits, abuse protection, privacy review and accessible failure handling;
+this decision item does not authorize changing the sender. Then come gate B and
+the agreed webshop increments.

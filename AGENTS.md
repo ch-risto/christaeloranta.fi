@@ -23,16 +23,19 @@ Read docs/README.md for the documentation map and classification.
 On 2026-12-06 the owner conditionally accepted gate A and the complete plan.
 Phase 0 is closed. The owner separately approved M0 PR #2, its merge and the
 existing Vercel production release. M0 was released and verified at `7a839a5`.
-The owner then authorized M1 existing-site maintenance on
-`maintenance/m1-site-quality`. M1 must stop at its own reviewable PR; its merge
-and production release require separate approval.
+The owner separately approved M1 PR #4 and its Vercel release. M1 was released
+and verified at `b0ff14c`; the owner reported no corrections in manual review.
+The dependent phase 1A authorization is now active: implement and test the
+existing portfolio locally on `migration/cloudflare-workers`, prepare its own
+reviewable PR and protected hosted-test instructions, then stop.
 
 Gate B (verified technical foundation) and gate C (complete webshop release)
-remain open. After M1 review/release, the planned sequence is 1A existing-site
-Cloudflare migration, then 1B webshop foundation, gate B and functional increments.
-Do not start Cloudflare migration or webshop implementation from M1 authorization.
-DNS changes, repository settings, new services/subscriptions and private-document
-repository creation remain outside the approved task.
+remain open. Phase 1B webshop foundation and functional increments are not
+authorized. Do not merge the migration branch, create a Worker/account, publish
+to Cloudflare, connect Git integrations, set credentials, change DNS/custom
+domains/routes or existing Vercel integrations, or activate services/subscriptions.
+Private-document repository creation and repository settings remain outside scope.
+Keep browser-based Web3Forms; assess a shared email sender in 1B before changing it.
 
 Research uses isolated copies without production credentials. Keep architecture,
 foundation acceptance and release approvals distinct. Preserve the existing

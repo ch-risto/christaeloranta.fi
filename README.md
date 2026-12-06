@@ -4,13 +4,13 @@ Personal website of Christa Eloranta — developer, designer, and maker. Live at
 
 ## Tech stack
 
-| Tool                                         | Why                                                                                                          |
-| :------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| [Astro](https://astro.build)                 | Ships minimal JavaScript by default, making the site fast without sacrificing a component-based workflow.    |
-| [Tailwind CSS v4](https://tailwindcss.com)   | Utility-first CSS that keeps styles close to markup and removes the need for a separate design-system layer. |
-| [TypeScript](https://www.typescriptlang.org) | Catches mistakes at edit time instead of at runtime.                                                         |
-| [Vercel](https://vercel.com)                 | Current hosting and Node.js server adapter; retained during M0 maintenance.                                  |
-| ESLint + Prettier + Husky                    | Consistent code style enforced automatically on every commit.                                                |
+| Tool                                                             | Why                                                                                                          |
+| :--------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| [Astro](https://astro.build)                                     | Ships minimal JavaScript by default, making the site fast without sacrificing a component-based workflow.    |
+| [Tailwind CSS v4](https://tailwindcss.com)                       | Utility-first CSS that keeps styles close to markup and removes the need for a separate design-system layer. |
+| [TypeScript](https://www.typescriptlang.org)                     | Catches mistakes at edit time instead of at runtime.                                                         |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/) | Target runtime on this local migration branch, using the Astro adapter and Static Assets.                    |
+| ESLint + Prettier + Husky                                        | Consistent code style enforced automatically on every commit.                                                |
 
 ## Project structure
 
@@ -65,15 +65,21 @@ Security updates are not put in the weekly version-update group. Repository
 security-update settings must be verified separately; config alone does not
 enable them. Review update PRs and run the same checks before merging.
 
-Run `npm run build` followed by `npm test` for the bounded contact-provider
-fixture and built-output regressions. Tests use fictitious data and never send
-external messages. `.gitattributes` keeps text checkouts in LF format, including
+Run `npm run build` followed by `npm test` for the contact-provider fixtures and
+actual local workerd regressions against the built site. Tests load no environment
+files, persist no data and never send external messages. `.gitattributes` keeps text checkouts in LF format, including
 on Windows; no global Git or fnm configuration change is needed.
 
 The current form uses Web3Forms directly from the browser, including a native
 POST fallback. Its browser validation, timeout and honeypot are not server-side
 abuse guarantees. A same-origin sender is a separate approved scope decision.
-Astro supplies hash-based CSP for static HTML and SSR; `vercel.json` adds hosting
-headers, including header-only frame protection for the three prerendered pages.
-When changing prerendered routes, keep that route matcher and its tests in sync.
-The existing hosting-managed HTTPS/HSTS policy is preserved.
+Astro supplies hash-based CSP for static HTML and SSR. `public/_headers` covers
+Static Assets; middleware covers Worker-generated responses. Keep their baseline
+security values and runtime tests in sync. The observed public HSTS scope is
+preserved. Existing images are optimized during the build; the portfolio needs
+no Images, KV, database, session or secret binding.
+
+The released M1 site remains on Vercel. This branch is not deployed to Cloudflare;
+both workers.dev and preview URLs are disabled. Vercel branch previews intentionally
+stop with a clear wrong-host build error. Do not merge or deploy this migration
+without the separate approval described in [deployment](docs/deployment.md).

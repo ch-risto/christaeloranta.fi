@@ -2,7 +2,7 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [main, 'maintenance/**']
+    branches: [main, 'maintenance/**', 'migration/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -21,6 +21,8 @@ jobs:
     env:
       HUSKY: '0'
       ASTRO_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false'
       # Audit evidence is reviewed privately; install lifecycle scripts still run.
       NPM_CONFIG_AUDIT: 'false'
       NPM_CONFIG_FUND: 'false'

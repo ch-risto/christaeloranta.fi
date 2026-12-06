@@ -6,7 +6,8 @@ The owner conditionally accepted gate A on 2026-12-06: the architecture and full
 implementation plan. The private ADRs record the exact accepted principles,
 conditions and remaining implementation details. This is not acceptance of
 hosted integrations, provider contracts, subscriptions or production release.
-M0 maintenance is the first explicitly authorized implementation increment.
+M0 and M1 maintenance were separately released. Local phase 1A portfolio
+migration is authorized; hosted deployment and phase 1B remain unapproved.
 
 Record the approval date, scope, conditions and supporting evidence. Mark only
 decisions actually accepted by the owner as accepted; retain proposed status for

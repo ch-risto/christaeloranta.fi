@@ -11,6 +11,7 @@ export default [
       'dist/**', // Käännetty tuotantokoodi
       'node_modules/**', // Riippuvuudet
       '.vercel/**', // Vercelin mahdolliset lokaalit välimuistit
+      '.wrangler/**',
       'docs/private/**',
       'research/cloudflare-poc/**',
     ],

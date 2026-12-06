@@ -4,8 +4,10 @@ Classification: public. Updated 2026-12-06.
 
 Gate A was conditionally accepted by the owner on 2026-12-06, including the full
 implementation plan. Phase 0 is closed. M0 was approved, merged and verified on
-the existing Vercel production site. M1 maintenance is authorized as its own PR;
-its merge and production release require separate approval. Foundation
+the existing Vercel production site. M1 was separately approved, released and
+verified. Phase 1A is authorized for local portfolio migration, its own PR and
+protected hosted-test preparation only; merge and Cloudflare publication remain
+unapproved. Phase 1B has not started. Foundation
 acceptance (gate B), service activation, paid subscriptions and production
 release (gate C) remain separate approvals. The earlier local
 [compatibility experiment](https://github.com/ch-risto/christaeloranta.fi/blob/f2f9ced/research/cloudflare-poc/README.md)
