@@ -1,7 +1,7 @@
 ---
-import "../styles/global.css";
-import "../styles/fonts.css";
-import { getPersonSchema } from "../data/schema";
+import '../styles/global.css';
+import '../styles/fonts.css';
+import { getPersonSchema } from '../data/schema';
 
 interface Props {
   title: string;
@@ -16,12 +16,12 @@ const {
   description,
   ogTitle = title,
   ogDescription = description,
-  ogImage = "https://www.christaeloranta.fi/images/christaelorantajakokuva.webp",
+  ogImage = 'https://www.christaeloranta.fi/images/christaelorantajakokuva.webp',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const personSchema = getPersonSchema();
-const isHomePage = Astro.url.pathname === "/";
+const isHomePage = Astro.url.pathname === '/';
 ---
 
 <!doctype html>
@@ -61,41 +61,39 @@ const isHomePage = Astro.url.pathname === "/";
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    {
-      isHomePage && (
-        <link
-          rel="preload"
-          as="image"
-          href="/images/routa_pattern.svg"
-          fetchpriority="high"
-          media="(max-width: 820px)"
-        />
-      )
-    }
+    {isHomePage && (
+      <link
+        rel="preload"
+        as="image"
+        href="/images/routa_pattern.svg"
+        fetchpriority="high"
+        media="(max-width: 820px)"
+      />
+    )}
     <script
       is:inline
       type="application/ld+json"
       set:html={JSON.stringify(personSchema)}
     />
     <script is:inline>
-      const darkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const lightFavicon = document.getElementById("favicon-light");
-      const darkFavicon = document.getElementById("favicon-dark");
-      const fallbackFavicon = document.getElementById("favicon-fallback");
+      const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const lightFavicon = document.getElementById('favicon-light');
+      const darkFavicon = document.getElementById('favicon-dark');
+      const fallbackFavicon = document.getElementById('favicon-fallback');
 
       const syncFavicon = () => {
         const useDark = darkModeQuery.matches;
         const selectedHref = useDark
-          ? darkFavicon?.getAttribute("href")
-          : lightFavicon?.getAttribute("href");
+          ? darkFavicon?.getAttribute('href')
+          : lightFavicon?.getAttribute('href');
 
         if (fallbackFavicon && selectedHref) {
-          fallbackFavicon.setAttribute("href", selectedHref);
+          fallbackFavicon.setAttribute('href', selectedHref);
         }
       };
 
       syncFavicon();
-      darkModeQuery.addEventListener("change", syncFavicon);
+      darkModeQuery.addEventListener('change', syncFavicon);
     </script>
   </head>
   <!-- Google tag (gtag.js) -->
@@ -108,22 +106,20 @@ const isHomePage = Astro.url.pathname === "/";
 
     gtagWindow.dataLayer = gtagWindow.dataLayer || [];
 
-    const googleTagScript = document.createElement("script");
+    const googleTagScript = document.createElement('script');
     googleTagScript.async = true;
     googleTagScript.src =
-      "https://www.googletagmanager.com/gtag/js?id=G-701PQXH826";
+      'https://www.googletagmanager.com/gtag/js?id=G-701PQXH826';
     document.head.appendChild(googleTagScript);
 
     function gtag(...args: unknown[]) {
       gtagWindow.dataLayer.push(args);
     }
 
-    gtag("js", new Date());
-    gtag("config", "G-701PQXH826");
+    gtag('js', new Date());
+    gtag('config', 'G-701PQXH826');
   </script>
-  <body
-    class="min-h-screen flex flex-col font-sans bg-surface-primary text-content-primary"
-  >
+  <body class="min-h-screen flex flex-col font-sans bg-surface-primary text-content-primary">
     <slot />
   </body>
 </html>

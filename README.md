@@ -9,7 +9,7 @@ Personal website of Christa Eloranta — developer, designer, and maker. Live at
 | [Astro](https://astro.build)                 | Ships minimal JavaScript by default, making the site fast without sacrificing a component-based workflow.    |
 | [Tailwind CSS v4](https://tailwindcss.com)   | Utility-first CSS that keeps styles close to markup and removes the need for a separate design-system layer. |
 | [TypeScript](https://www.typescriptlang.org) | Catches mistakes at edit time instead of at runtime.                                                         |
-| [Vercel](https://vercel.com)                 | Zero-config deployment with edge functions for server-side features like the contact form.                   |
+| [Vercel](https://vercel.com)                 | Current hosting and Node.js server adapter; retained during M0 maintenance.                                  |
 | ESLint + Prettier + Husky                    | Consistent code style enforced automatically on every commit.                                                |
 
 ## Project structure
@@ -29,13 +29,38 @@ public/             # Static files served as-is (robots.txt, images)
 
 ## Commands
 
+Use Node **24.23.0** and its bundled npm **11.21.3**. The project pins these in
+`.node-version`, `package.json` and CI. With an already installed fnm version,
+run `fnm use` from this directory; `fnm exec --using=24.23.0 npm ci` also works
+without changing the default version. Install a missing version only with the
+machine owner's approval. Volta users should use the existing project pins;
+avoid activating both managers in one shell.
+
 Run from the project root:
 
-| Command           | Action                               |
-| :---------------- | :----------------------------------- |
-| `npm install`     | Install dependencies                 |
-| `npm run dev`     | Start dev server at `localhost:4321` |
-| `npm run build`   | Type-check and build for production  |
-| `npm run preview` | Preview the production build locally |
-| `npm run format`  | Format all files with Prettier       |
-| `npm run lint`    | Lint the codebase with ESLint        |
+| Command                | Action                               |
+| :--------------------- | :----------------------------------- |
+| `npm ci`               | Install the locked dependency tree   |
+| `npm run dev`          | Start dev server at `localhost:4321` |
+| `npm run build`        | Type-check and build for production  |
+| `npm run preview`      | Preview the production build locally |
+| `npm run format`       | Format all files with Prettier       |
+| `npm run lint`         | Lint the codebase with ESLint        |
+| `npm run format:check` | Check formatting without edits       |
+| `npm run typecheck`    | Check Astro and TypeScript           |
+
+Prettier automatically discovers `prettier.config.mjs`. Private documentation and
+local archived research outputs are excluded from quality checks. Historical PoC
+source stays in the research commit rather than this release. Do not copy `.env`, private documents or hosting credentials into
+isolated test copies or public build inputs.
+
+On Windows, npm adds ancestor `node_modules/.bin` directories to script PATH.
+If scripts fail with a missing Node path, inspect those shims and the selected
+Node version. Use a clean project path when testing; do not change global PATH,
+shell profiles or old shims automatically.
+
+CI uses read-only repository permissions and SHA-pinned actions. Dependabot
+proposes weekly compatible dependency updates; major updates remain separate.
+Security updates are not put in the weekly version-update group. Repository
+security-update settings must be verified separately; config alone does not
+enable them. Review update PRs and run the same checks before merging.

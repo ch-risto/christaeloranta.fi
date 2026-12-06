@@ -1,14 +1,14 @@
 ---
-import BaseLayout from "./BaseLayout.astro";
-import Header from "../components/layout/Header.astro";
-import Footer from "../components/layout/Footer.astro";
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
 
 interface Props {
   title: string;
   description: string;
   ogTitle?: string;
   ogDescription?: string;
-  headerColor?: "transparent" | "light" | "brand";
+  headerColor?: 'transparent' | 'light' | 'brand';
   offsetHeader?: boolean;
 }
 const {
@@ -16,7 +16,7 @@ const {
   description,
   ogTitle,
   ogDescription,
-  headerColor = "light",
+  headerColor = 'light',
   offsetHeader = false,
 } = Astro.props as Props;
 ---
@@ -29,7 +29,7 @@ const {
 >
   <Header headerColor={headerColor} />
   <main
-    class={`grow w-full mx-auto flex flex-col items-center justify-start ${offsetHeader ? "pt-16 md:pt-20" : ""}`}
+    class={`grow w-full mx-auto flex flex-col items-center justify-start ${offsetHeader ? 'pt-16 md:pt-20' : ''}`}
   >
     <slot />
   </main>
@@ -44,7 +44,7 @@ const {
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       }
@@ -52,8 +52,8 @@ const {
     { threshold: 0.12 },
   );
 
-  document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
     observer.observe(el);
-    el.classList.add("is-pending");
+    el.classList.add('is-pending');
   });
 </script>

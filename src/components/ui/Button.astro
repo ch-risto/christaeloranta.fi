@@ -1,26 +1,26 @@
 ---
 interface Props {
   href?: string;
-  type?: "button" | "submit" | "reset";
+  type?: 'button' | 'submit' | 'reset';
   class?: string;
-  variant?: "primary" | "secondary" | "navLink" | "textLink";
-  target?: "_self" | "_blank" | "_parent" | "_top";
+  variant?: 'primary' | 'secondary' | 'navLink' | 'textLink';
+  target?: '_self' | '_blank' | '_parent' | '_top';
   rel?: string;
 }
 
 const {
   href,
-  type = "button",
-  class: className = "",
-  variant: variantValue = "primary",
+  type = 'button',
+  class: className = '',
+  variant: variantValue = 'primary',
   target,
   rel,
 } = Astro.props;
 
-const isExternalLink = typeof href === "string" && /^https?:\/\//.test(href);
-const linkTarget = target ?? (isExternalLink ? "_blank" : undefined);
+const isExternalLink = typeof href === 'string' && /^https?:\/\//.test(href);
+const linkTarget = target ?? (isExternalLink ? '_blank' : undefined);
 const linkRel =
-  rel ?? (linkTarget === "_blank" ? "noopener noreferrer" : undefined);
+  rel ?? (linkTarget === '_blank' ? 'noopener noreferrer' : undefined);
 
 const classes =
   `flex flex-row justify-center items-center gap-1 md:text-sm uppercase font-sans-secondary px-4 py-2 cursor-pointer rounded-sm
@@ -31,31 +31,29 @@ const classes =
    ${className}`.trim();
 
 const variantClasses = {
-  primary: "bg-brand text-surface-primary hover:bg-brand/85",
+  primary: 'bg-brand text-surface-primary hover:bg-brand/85',
   secondary:
-    "bg-brand-highlight text-surface-primary hover:bg-brand-highlight/85",
+    'bg-brand-highlight text-surface-primary hover:bg-brand-highlight/85',
   navLink:
-    "text-content-primary text-sm md:text-base uppercase font-sans-secondary leading-6 tracking-tight px-2 py-1.5 sm:px-4 sm:py-2 hover:text-brand-highlight motion-safe:hover:shadow-none transition-colors duration-300",
+    'text-content-primary text-sm md:text-base uppercase font-sans-secondary leading-6 tracking-tight px-2 py-1.5 sm:px-4 sm:py-2 hover:text-brand-highlight motion-safe:hover:shadow-none transition-colors duration-300',
   textLink:
-    "text-content-primary text-sm md:text-base font-sans-secondary leading-6 tracking-tight px-0 py-0 hover:text-brand-highlight motion-safe:hover:shadow-none transition-colors duration-300",
+    'text-content-primary text-sm md:text-base font-sans-secondary leading-6 tracking-tight px-0 py-0 hover:text-brand-highlight motion-safe:hover:shadow-none transition-colors duration-300',
 };
 
 // const variant = variantClasses[variantValue];
 ---
 
-{
-  href ? (
-    <a
-      href={href}
-      target={linkTarget}
-      rel={linkRel}
-      class={classes + " " + variantClasses[variantValue]}
-    >
-      <slot />
-    </a>
-  ) : (
-    <button type={type} class={classes + " " + variantClasses[variantValue]}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a
+    href={href}
+    target={linkTarget}
+    rel={linkRel}
+    class={classes + ' ' + variantClasses[variantValue]}
+  >
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes + ' ' + variantClasses[variantValue]}>
+    <slot />
+  </button>
+)}

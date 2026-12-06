@@ -13,13 +13,35 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
-.env
-.env.production
-
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
 .vercel
+
+# Private project documentation
+/docs/private/
+/docs/private.zip
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local data and backups
+/backups/
+/exports/
+/local-data/
+
+/ateljee-codex-toteutusmaarittely.md
+/atelier-spec.md
+/docs/atelier-spec.md
+/docs/ateljee-codex-toteutusmaarittely.md
+
+# Local operational material (source, migrations and lockfiles stay tracked)
+/secrets/
+/logs/
+
+# Historical experiment stays on its research commit, outside the M0 release tree
+/research/cloudflare-poc/

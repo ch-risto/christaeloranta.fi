@@ -1,19 +1,17 @@
 ---
-import BaseLayout from "./BaseLayout.astro";
+import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
   description: string;
-  headerColor?: "transparent" | "light" | "brand";
+  headerColor?: 'transparent' | 'light' | 'brand';
 }
 
 const { title, description } = Astro.props as Props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <main
-    class="grow w-full mx-auto flex flex-col items-center justify-center gap-8 mb-8"
-  >
+  <main class="grow w-full mx-auto flex flex-col items-center justify-center gap-8 mb-8">
     <slot />
   </main>
 </BaseLayout>

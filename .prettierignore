@@ -3,3 +3,21 @@
 dist
 node_modules
 .vercel
+
+# Private inputs must not enter public formatting reports
+/atelier-spec.md
+/ateljee-codex-toteutusmaarittely.md
+/docs/atelier-spec.md
+/docs/ateljee-codex-toteutusmaarittely.md
+/docs/private/
+/docs/private.zip
+/backups/
+/exports/
+/local-data/
+/secrets/
+/logs/
+.env
+.env.*
+
+# Local remnants of the archived compatibility experiment
+/research/cloudflare-poc/

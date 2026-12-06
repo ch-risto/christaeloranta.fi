@@ -1,6 +1,6 @@
 ---
 interface Props {
-  type?: "text" | "email" | "tel" | "textarea";
+  type?: 'text' | 'email' | 'tel' | 'textarea';
   label: string;
   name: string;
   placeholder?: string;
@@ -9,17 +9,17 @@ interface Props {
 }
 
 const {
-  type = "text",
+  type = 'text',
   label,
   name,
-  placeholder = "",
+  placeholder = '',
   required = false,
-  error = "",
+  error = '',
 } = Astro.props as Props;
 
 const borderClasses = error
-  ? "border-red-500 focus:border-red-500 focus:ring-red-500"
-  : "border-brand focus:border-brand focus:ring-brand";
+  ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+  : 'border-brand focus:border-brand focus:ring-brand';
 
 const baseInputClasses = `
     w-full p-2 border-b bg-surface-primary
@@ -30,32 +30,28 @@ const baseInputClasses = `
   <label for={name} class="text-sm font-medium text-content-primary">
     {label}
   </label>
-  {
-    type === "textarea" ? (
-      <textarea
-        id={name}
-        name={name}
-        placeholder={placeholder}
-        required={required}
-        class={baseInputClasses + borderClasses}
-        rows="4"
-      />
-    ) : (
-      <input
-        id={name}
-        type={type}
-        name={name}
-        placeholder={placeholder}
-        required={required}
-        class={baseInputClasses + borderClasses}
-      />
-    )
-  }
-  {
-    error && (
-      <p class="text-red-500 text-sm" id={`${name}-error`}>
-        {error}
-      </p>
-    )
-  }
+  {type === 'textarea' ? (
+    <textarea
+      id={name}
+      name={name}
+      placeholder={placeholder}
+      required={required}
+      class={baseInputClasses + borderClasses}
+      rows="4"
+    />
+  ) : (
+    <input
+      id={name}
+      type={type}
+      name={name}
+      placeholder={placeholder}
+      required={required}
+      class={baseInputClasses + borderClasses}
+    />
+  )}
+  {error && (
+    <p class="text-red-500 text-sm" id={`${name}-error`}>
+      {error}
+    </p>
+  )}
 </div>

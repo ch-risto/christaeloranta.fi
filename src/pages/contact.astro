@@ -1,13 +1,13 @@
 ---
 export const prerender = true;
-import MainLayout from "../layouts/MainLayout.astro";
-import Content from "../components/layout/Content.astro";
-import Hero from "../components/ui/Hero.astro";
-import TwoColumns from "../components/ui/TwoColumns.astro";
-import ContactForm from "../components/form/ContactForm.astro";
-import Button from "../components/ui/Button.astro";
+import MainLayout from '../layouts/MainLayout.astro';
+import Content from '../components/layout/Content.astro';
+import Hero from '../components/ui/Hero.astro';
+import TwoColumns from '../components/ui/TwoColumns.astro';
+import ContactForm from '../components/form/ContactForm.astro';
+import Button from '../components/ui/Button.astro';
 
-import { Icon } from "astro-icon/components";
+import { Icon } from 'astro-icon/components';
 ---
 
 <MainLayout
@@ -18,9 +18,11 @@ import { Icon } from "astro-icon/components";
     imageUrl="images/Palttina2.svg"
     imageClass="md:bg-[length:15%] bg-[length:75%]"
   >
-    <Fragment slot="title"
-      ><span class="text-brand-highlight">Juonitaan</span><br />jotain</Fragment
-    >
+    <Fragment slot="title">
+      <span class="text-brand-highlight">Juonitaan</span>
+      <br />
+      jotain
+    </Fragment>
     <Fragment slot="description">
       Yhteistyökuviot, tilaustuotteet, ideat, sparrailu, keittiöpyyhkeet,
       työtarjoukset, pehmolelut, suunnitelmat..
@@ -34,30 +36,32 @@ import { Icon } from "astro-icon/components";
     >
       <Fragment slot="column1">
         <h2 class="text-2xl font-serif-secondary mb-4">
-          <span class="text-3xl text-content-secondary">Slaidaa</span> matalalla kynnyksellä
-          DMiin tai lähetä verkostoitumispyyntöä
+          <span class="text-3xl text-content-secondary">Slaidaa</span> matalalla
+          kynnyksellä DMiin tai lähetä verkostoitumispyyntöä
         </h2>
         <div class="flex flex-col justify-start items-start mt-4 gap-4">
-          <span
-            class="inline-flex gap-4 items-center font-sans-secondary leading-6 tracking-tight"
-            ><Icon name="email-8-svgrepo-com" /> eloranta.christa@gmail.com</span
-          >
+          <span class="inline-flex gap-4 items-center font-sans-secondary leading-6 tracking-tight">
+            <Icon name="email-8-svgrepo-com" /> eloranta.christa@gmail.com
+          </span>
           <Button
             variant="textLink"
             class="text-surface-primary normal-case! p-0! gap-4 md:text-base!"
             href="https://www.linkedin.com/in/christa-eloranta/"
-            ><Icon name="linkedin-161-svgrepo-com" />Christa Eloranta</Button
           >
+            <Icon name="linkedin-161-svgrepo-com" />
+            Christa Eloranta
+          </Button>
           <Button
             variant="textLink"
             class="text-surface-primary normal-case! p-0! gap-4 md:text-base!"
             href="https://www.instagram.com/christaeloranta/"
-            ><Icon name="instagram-svgrepo-com" />christaeloranta</Button
           >
-          <span
-            class="inline-flex gap-4 items-center font-sans-secondary leading-6 tracking-tight"
-            ><Icon name="location-pin-svgrepo-com" /> Tampere, Suomi</span
-          >
+            <Icon name="instagram-svgrepo-com" />
+            christaeloranta
+          </Button>
+          <span class="inline-flex gap-4 items-center font-sans-secondary leading-6 tracking-tight">
+            <Icon name="location-pin-svgrepo-com" /> Tampere, Suomi
+          </span>
         </div>
       </Fragment>
       <Fragment slot="column2">
