@@ -18,7 +18,8 @@ plan. A later stage's safety prerequisites must exist before dependent operation
 are enabled. No real payment flow is published as a partial demo.
 
 Every increment updates status, ADRs, traceability, actual test evidence and the
-next concrete task. M0 implementation is authorized; foundation acceptance and production release remain separate.
+next concrete task. M0 and M1 were separately released; foundation acceptance and
+the Cloudflare rollout remain separate approvals.
 
 The final review distinguishes gate A (conditional architecture and plan), gate B
 (verified technical foundation in an approved test environment) and gate C
@@ -30,8 +31,28 @@ does not need final design approval before foundation work.
 
 ## Current maintenance sequence
 
+On 2026-12-10 the owner accepted the completed protected 1A hosted test and
+authorized Workers Paid, bounded runtime checks and concrete production
+preparation. A shared pipeline and separate production target/environment are
+prepared before the owner reviews the exact cutover package. Main merge, Vercel
+autodeploy changes, production deployment and domain attachment require that
+later explicit approval. Phase 1A closes only after the public rollout passes;
+phase 1B remains unstarted. Earlier setup instructions below retain their dates.
+
 M0 was owner-approved, merged and verified on the existing Vercel production
-site. M1 existing-site maintenance is authorized as a separate PR, followed by
-owner review and an explicit release decision. Next come 1A existing-site
-Cloudflare migration, 1B webshop foundation, gate B, then webshop increments.
-M1 authorization does not start either foundation stage or approve its services.
+site. M1 PR #4 was separately approved and released at `b0ff14c` after owner
+manual review and release checks. The owner accepted local phase 1A in PR #5 at
+`4665bf4` on 2026-12-07 and authorized the separate protected Free test. Follow the
+private guide: denying bootstrap, verified Worker-specific Access, owner-reviewed
+deployment environment and exact source approval before application publication.
+Verify hosted behavior, resource limits and a test-Worker rollback, then prepare a
+reviewable production cutover plan and stop. Account and credential actions are
+owner-performed or individually approved. Migration merge, other services and
+production routing need separate approval.
+
+Phase 1B webshop foundation remains unstarted. Its scope includes a bounded
+decision on whether the contact form can share the planned Resend integration.
+Retain browser Web3Forms during 1A. Any future replacement needs server validation,
+request limits, abuse protection, privacy review and accessible failure handling;
+this decision item does not authorize changing the sender. Then come gate B and
+the agreed webshop increments.

@@ -2,28 +2,33 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { test } from 'node:test';
-import { pathToFileURL } from 'node:url';
+import { after, test } from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { startRuntime } from './runtime.mjs';
 
-const output = path.resolve('.vercel/output');
-const staticRoot = path.join(output, 'static');
-const entry = (
-  await import(
-    pathToFileURL(
-      path.join(output, 'functions/_render.func/dist/server/entry.mjs'),
-    ).href
-  )
-).default;
+const staticRoot = path.resolve('dist/client');
+const runtime = await startRuntime();
+after(() => runtime.stop());
 const readStatic = (file) => readFile(path.join(staticRoot, file), 'utf8');
-const ssrResponse = await entry.fetch(
-  new Request('https://www.christaeloranta.fi/thank-you'),
-);
-const pages = new Map([
-  ['/', await readStatic('index.html')],
-  ['/about', await readStatic('about/index.html')],
-  ['/contact', await readStatic('contact/index.html')],
-  ['/thank-you', await ssrResponse.text()],
-]);
+const responses = new Map();
+const pages = new Map();
+for (const route of ['/', '/about', '/contact', '/thank-you']) {
+  let response = await runtime.fetch(route);
+  if ([301, 302, 307, 308].includes(response.status)) {
+    assert.ok(['/about', '/contact'].includes(route));
+    assert.equal(
+      new URL(response.headers.get('location'), 'https://local.invalid')
+        .pathname,
+      route + '/',
+    );
+    await response.body?.cancel();
+    response = await runtime.fetch(route + '/');
+  }
+  assert.equal(response.status, 200, route);
+  responses.set(route, response);
+  pages.set(route, await response.text());
+}
+const ssrResponse = responses.get('/thank-you');
 
 for (const [route, html] of pages) {
   test(`${route}: SEO, resources and CSP survive build/SSR`, async () => {
@@ -66,6 +71,9 @@ for (const [route, html] of pages) {
       /(?:src|href)="(\/(?:_astro|logos|images)\/[^"#]+)"/g,
     )) {
       await readFile(path.join(staticRoot, decodeURIComponent(resource)));
+      const asset = await runtime.fetch(resource);
+      assert.equal(asset.status, 200, resource);
+      await asset.body?.cancel();
     }
     if (route !== '/thank-you') {
       assert.match(html, /href="#main-content"[^>]*>Siirry sisältöön/);
@@ -121,31 +129,151 @@ test('sitemap excludes thank-you and retains public pages; CV is unchanged', asy
   );
 });
 
-test('hosting-wide headers cover prerender and SSR paths without changing HSTS', async () => {
-  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
-  assert.equal(config.headers.length, 3);
-  assert.equal(config.headers[0].source, '/(.*)');
-  const headers = Object.fromEntries(
-    config.headers[0].headers.map(({ key, value }) => [
-      key.toLowerCase(),
-      value,
-    ]),
+test('workerd headers cover prerender and SSR with the observed production HSTS scope', () => {
+  for (const [route, response] of responses) {
+    const headers = response.headers;
+    assert.match(
+      headers.get('content-security-policy'),
+      /frame-ancestors 'none'/,
+      route,
+    );
+    assert.equal(headers.get('x-frame-options'), 'DENY', route);
+    assert.equal(headers.get('x-content-type-options'), 'nosniff', route);
+    assert.equal(
+      headers.get('referrer-policy'),
+      'strict-origin-when-cross-origin',
+      route,
+    );
+    assert.equal(
+      headers.get('permissions-policy'),
+      'camera=(), microphone=(), geolocation=(), payment=()',
+      route,
+    );
+    assert.equal(
+      headers.get('strict-transport-security'),
+      'max-age=63072000',
+      route,
+    );
+    assert.equal(
+      headers.get('x-robots-tag'),
+      null,
+      'local public-site responses remain indexable',
+    );
+  }
+});
+
+test('workerd serves every built font and CV, robots and sitemap', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const fonts = (await readdir(path.join(staticRoot, '_astro'))).filter(
+    (file) => file.endsWith('.woff2'),
   );
-  const cspHeader = config.headers[1];
-  assert.equal(cspHeader.source, '/:page(about|contact)');
-  assert.match(cspHeader.headers[0].value, /frame-ancestors 'none'/);
-  // The host did not match '/' with an optional named route parameter.
-  // Root therefore needs an explicit rule, separate from the SSR policy.
-  const rootCsp = config.headers.find((rule) => rule.source === '/');
-  assert.ok(rootCsp, 'the prerendered home page has an explicit header rule');
-  assert.equal(rootCsp.headers[0].value, cspHeader.headers[0].value);
+  assert.ok(fonts.length >= 9);
+  for (const route of [
+    ...fonts.map((file) => '/_astro/' + file),
+    '/Eloranta-CV.pdf',
+    '/robots.txt',
+    '/sitemap-index.xml',
+    '/sitemap-0.xml',
+  ]) {
+    const response = await runtime.fetch(route);
+    assert.equal(response.status, 200, route);
+    await response.body?.cancel();
+  }
+});
+
+test('workerd returns 404 for unknown paths and private/build inputs', async () => {
+  for (const route of [
+    '/not-a-real-route',
+    '/atelier-spec.md',
+    '/docs/private/test-report.md',
+    '/.env',
+    '/.dev.vars',
+    '/_headers',
+    '/wrangler.jsonc',
+    '/server/entry.mjs',
+    '/.git/config',
+  ]) {
+    const response = await runtime.fetch(route);
+    assert.equal(response.status, 404, route);
+    assert.equal(response.headers.get('x-frame-options'), 'DENY');
+    assert.match(
+      response.headers.get('content-security-policy'),
+      /base-uri 'self'/,
+    );
+    assert.match(
+      response.headers.get('content-security-policy'),
+      /object-src 'none'/,
+    );
+    assert.match(
+      response.headers.get('content-security-policy'),
+      /form-action 'self' https:\/\/api\.web3forms\.com/,
+    );
+    assert.doesNotMatch(
+      await response.text(),
+      /E:\\Projects|\.env=.*|service_role/,
+    );
+  }
+});
+
+test('workerd canonical asset redirects preserve the query without serving duplicate HTML', async () => {
+  const response = await runtime.fetch('/about/index.html?check=1', {
+    redirect: 'manual',
+  });
+  assert.ok([301, 302, 307, 308].includes(response.status));
+  const target = new URL(
+    response.headers.get('location'),
+    'https://local.invalid',
+  );
+  assert.equal(target.pathname, '/about/');
+  assert.equal(target.search, '?check=1');
+  await response.body?.cancel();
+});
+
+test('workers.dev responses are noindex for static assets and SSR', async () => {
+  for (const route of ['/', '/thank-you', '/Eloranta-CV.pdf']) {
+    const response = await runtime.fetch(
+      'https://fixture.owner.workers.dev' + route,
+    );
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('x-robots-tag'), /noindex/);
+    await response.body?.cancel();
+  }
+});
+
+test('build config cannot expose an endpoint or auto-provision unused services', async () => {
+  const config = JSON.parse(
+    await readFile('dist/server/wrangler.json', 'utf8'),
+  );
+  assert.equal(config.workers_dev, false);
+  assert.equal(config.preview_urls, false);
+  assert.equal(config.routes, undefined);
+  for (const service of [
+    'kv_namespaces',
+    'r2_buckets',
+    'd1_databases',
+    'hyperdrive',
+    'services',
+  ]) {
+    assert.deepEqual(config[service], [], service);
+  }
+  assert.equal(config.images, undefined);
+});
+
+test('existing Vercel integration cannot build this migration branch for the wrong host', () => {
+  const result = spawnSync(
+    process.execPath,
+    ['--input-type=module', '-e', "await import('./astro.config.mjs')"],
+    {
+      cwd: process.cwd(),
+      env: { ...process.env, VERCEL: '1' },
+      encoding: 'utf8',
+      timeout: 15000,
+    },
+  );
+  assert.equal(result.error, undefined);
+  assert.notEqual(result.status, 0);
   assert.match(
-    ssrResponse.headers.get('content-security-policy'),
-    /frame-ancestors 'none'/,
+    result.stderr,
+    /Vercel preview builds are intentionally stopped/,
   );
-  assert.equal(headers['x-frame-options'], 'DENY');
-  assert.equal(headers['x-content-type-options'], 'nosniff');
-  assert.equal(headers['referrer-policy'], 'strict-origin-when-cross-origin');
-  assert.match(headers['permissions-policy'], /camera=\(\)/);
-  assert.equal(headers['strict-transport-security'], undefined);
 });

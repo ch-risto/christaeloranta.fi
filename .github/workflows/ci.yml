@@ -2,7 +2,7 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [main, 'maintenance/**']
+    branches: [main, 'maintenance/**', 'migration/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   validate-and-build:
@@ -21,6 +21,8 @@ jobs:
     env:
       HUSKY: '0'
       ASTRO_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false'
       # Audit evidence is reviewed privately; install lifecycle scripts still run.
       NPM_CONFIG_AUDIT: 'false'
       NPM_CONFIG_FUND: 'false'
@@ -60,3 +62,80 @@ jobs:
 
       - name: Regression tests against built output
         run: npm test
+
+  deploy-reviewed:
+    name: Deploy reviewed portfolio commit
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'ch-risto/christaeloranta.fi' &&
+      (
+        (github.ref == 'refs/heads/migration/cloudflare-workers' &&
+         vars.CF_TEST_DEPLOY_APPROVED == 'true' &&
+         vars.CF_TEST_APPROVED_SHA == github.sha) ||
+        (github.ref == 'refs/heads/main' &&
+         vars.CF_PRODUCTION_DEPLOY_APPROVED == 'true' &&
+         vars.CF_PRODUCTION_APPROVED_SHA == github.sha)
+      )
+    needs: validate-and-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ github.ref == 'refs/heads/main' && 'cloudflare-production' || 'cloudflare-test' }}
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/main' && 'cloudflare-production' || 'cloudflare-test' }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    env:
+      DEPLOY_TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'test' }}
+      APPROVED_SHA: ${{ github.ref == 'refs/heads/main' && vars.CF_PRODUCTION_APPROVED_SHA || vars.CF_TEST_APPROVED_SHA }}
+      HUSKY: '0'
+      ASTRO_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false'
+      NPM_CONFIG_AUDIT: 'false'
+      NPM_CONFIG_FUND: 'false'
+    steps:
+      - name: Checkout the exact CI commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify reviewed commit
+        env:
+          RUN_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          test "$RUN_SHA" = "$APPROVED_SHA"
+          test "$(git rev-parse HEAD)" = "$RUN_SHA"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install locked source
+        run: npm ci
+
+      - name: Build the reviewed source
+        run: npm run build
+
+      - name: Prepare only the reviewed target
+        run: node scripts/prepare-cloudflare-deployment.mjs "$DEPLOY_TARGET"
+
+      - name: Deploy after owner reviewed this target and SHA
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          if [ "$DEPLOY_TARGET" = production ]; then
+            manifest=dist/server/wrangler.production.json
+          else
+            test "$DEPLOY_TARGET" = test
+            manifest=dist/server/wrangler.test.json
+          fi
+          node node_modules/wrangler/bin/wrangler.js deploy --config "$manifest"
