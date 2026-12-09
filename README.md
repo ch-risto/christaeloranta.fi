@@ -65,8 +65,9 @@ Security updates are not put in the weekly version-update group. Repository
 security-update settings must be verified separately; config alone does not
 enable them. Review update PRs and run the same checks before merging.
 
-Run `npm run build` followed by `npm test` for the contact-provider fixtures and
-actual local workerd regressions against the built site. Tests load no environment
+Run `npm run build` followed by `npm test` for contact-provider fixtures,
+deployment-manifest safeguards and actual local workerd regressions against the
+built site. Tests load no environment
 files, persist no data and never send external messages. `.gitattributes` keeps text checkouts in LF format, including
 on Windows; no global Git or fnm configuration change is needed.
 
@@ -79,7 +80,11 @@ security values and runtime tests in sync. The observed public HSTS scope is
 preserved. Existing images are optimized during the build; the portfolio needs
 no Images, KV, database, session or secret binding.
 
-The released M1 site remains on Vercel. This branch is not deployed to Cloudflare;
-both workers.dev and preview URLs are disabled. Vercel branch previews intentionally
-stop with a clear wrong-host build error. Do not merge or deploy this migration
-without the separate approval described in [deployment](docs/deployment.md).
+The released M1 site remains on Vercel. The owner accepted the local migration
+in PR #5 at `4665bf4` and authorized a separate protected Free test on 2026-12-07.
+Hosted setup and verification are pending. The committed application configuration
+keeps workers.dev and preview URLs disabled; only the guarded manual test job
+generates a manifest enabling the protected test hostname. Vercel branch previews
+intentionally stop with a clear wrong-host build error. Migration merge and
+production cutover still require separate approval; see
+[deployment](docs/deployment.md).

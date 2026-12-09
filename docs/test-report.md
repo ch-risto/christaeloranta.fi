@@ -1,5 +1,46 @@
 # Verification record
 
+## Protected bootstrap checks, 2026-12-09
+
+Read-only checks confirmed anonymous Access redirects on the root, SSR and
+sampled asset paths. Dashboard inspection confirmed a single Worker-specific
+All traffic policy restricted to the owner's exact email, a one-hour session,
+disabled preview URLs and no custom domains or routes. After the owner signed in,
+the actual hosted bootstrap returned 403 with no-store and noindex headers.
+Application behavior remains unverified. No settings were saved,
+application deployed or contact message sent. Account details and evidence remain
+in the local private documentation.
+
+The current public-source snapshot passed format:check, lint, typecheck (32 files,
+zero diagnostics), build and 24/24 regressions again in the isolated copy on
+Node 24.23.0/npm 11.21.3. All 122 public source files were compared against the
+working tree. The existing locked installation was reused; npm ci was not rerun
+in this continuation. These local checks do not certify hosted CPU or quotas.
+
+## Protected-test workflow preparation, 2026-12-07
+
+The owner accepted the local migration in PR #5 at `4665bf4` and authorized its
+separate protected Free test. That commit's push and PR Linux CI were re-read and
+both were successful. The following deployment-workflow changes require their
+own source review and CI; the earlier runs do not certify them.
+
+A new isolated public-source copy without `.env`, private documents or hosting
+credentials passed normal `npm ci`, format:check, lint, typecheck (32 files, zero
+diagnostics), build and all 24 tests on Node 24.23.0/npm 11.21.3. All nineteen
+existing regressions remain; five new tests reject unsafe deployment manifests,
+including new bindings/schedules, routes/account overrides, unexpected source or
+asset paths and enabled source URLs. Workflow YAML parsing and a separate static
+inspection confirmed the manual event, repository/branch/SHA gates, same-run CI
+dependency, read-only permissions and final-step-only credential references.
+This is source validation, not proof of remote environment protection.
+
+The prepared test manifest passed Wrangler dry-run with only ASSETS and 39 static
+files. No application deployment or hosted Access/CPU/rollback result is claimed.
+The existing unused Shiki inline-style build warning remains; CSP was not weakened.
+Account-specific setup and evidence stay private. The current Vercel site was
+sampled read-only as the URL/canonical/HTTPS comparison baseline. Production
+routing and integrations were unchanged; no form was submitted.
+
 ## Current release and local migration, 2026-12-06
 
 M0 PR #2 and M1 PR #4 were explicitly approved, merged and released on the

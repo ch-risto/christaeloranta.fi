@@ -1,6 +1,6 @@
 # Deployment approval
 
-Classification: public. Updated 2026-12-06.
+Classification: public. Updated 2026-12-07.
 
 M0 PR #2 and M1 PR #4 received separate owner merge/release approval. M1's
 Vercel production release was verified at `b0ff14c`, including public pages,
@@ -48,16 +48,38 @@ approved media/payment flows; do not broaden them preemptively.
 Keep `.dev.vars*`, `.env*`, `.wrangler`, private documents and credentials out of
 Git, public assets and artifacts. Do not copy production values into local tests.
 Remote bindings are disabled. CI has read-only GitHub permissions, locked installs
-and runtime regressions, with no Cloudflare credentials or deployment step.
+and runtime regressions. Only the final step of the guarded manual test-deploy job
+can receive the protected environment's deployment credential.
 
-## Next hosted-test gate
+## Authorized protected test, setup pending
 
-The account-specific guide and proposed manual CI/CD steps are private. The
-proposal uses the current GitHub repository, a dedicated test Worker, a protected
-GitHub environment and narrowly scoped deployment credentials. It does not
-require another Git provider integration. Worker-specific Cloudflare Access is
-proposed because 1A has no application identity service. This additional service
-and its account setup require owner approval; nothing is provisioned now.
+On 2026-12-07 the owner accepted local phase 1A at `4665bf4` and authorized the
+private guide's separate protected Workers Free test. The scope includes necessary
+Zero Trust Free and Worker-specific Access, a denying bootstrap, a protected
+GitHub environment, a time-limited test-Worker-only deployment token, hosted tests
+and a test-Worker version rollback. It is a bounded Access exception for 1A.
+Account, agreement, payment, MFA, API-token and secret steps are owner-performed
+or individually approved. No additional Git integration is needed. Actual account
+setup still requires separate evidence. Worker-specific protection and the
+authenticated denying bootstrap were checked on 2026-12-09; deployment-environment
+protection and credentials remain pending.
+
+The migration workflow's `deploy-test` job runs only on manual dispatch from the
+exact migration branch in the intended repository. Both the repository's approval
+marker and full approved commit SHA must match; successful validation in the same
+run precedes the environment approval. Checkout pins that SHA. Install/build
+receive no Cloudflare credential; only the final deploy step receives it.
+`scripts/prepare-cloudflare-test.mjs` rejects routes, account overrides, new
+bindings, schedules and other unreviewed configuration, then writes a separate
+manifest for the test Worker with preview URLs disabled. Tests exercise those
+rejections. Manual deployments are serialized and a routine push cannot cancel
+a running manual deploy.
+
+Workflow code does not configure or prove GitHub environment protection. The owner
+must verify required review, branch restrictions, disabled admin bypass and
+environment-only secret storage before enabling the approval marker. An actual
+manual run must visibly wait for owner approval before any deployment credential
+becomes available. The private guide records exact setup and evidence.
 
 Before exposing the app, verify access protection for HTML, SSR and assets without
 an authenticated session. Keep preview/version URLs disabled, exclude real data

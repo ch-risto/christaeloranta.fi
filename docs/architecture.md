@@ -19,10 +19,12 @@ transfers, regions, recovery and hosted integration tests remain acceptance gate
 Vercel is the fallback if the foundation fails those gates; two production
 architectures will not be built in parallel.
 
-M0 and M1 were separately approved and released on Vercel. Phase 1A now adapts
-only the existing portfolio to local Workers with Static Assets. No database,
-identity, payment, email or background-job integration is activated. Existing
+M0 and M1 were separately approved and released on Vercel. The owner accepted
+local phase 1A in PR #5 and authorized its separate protected Free test on
+2026-12-07. Worker-specific Access is an approved bounded exception for this
+portfolio test; it does not replace future webshop resource authorization.
+No database, payment, email or background-job integration is activated. Existing
 images use build-time optimization; sessions and remote bindings are disabled.
-The owner separately approves hosted tests, services, charges, DNS, production
+The owner separately approves other services, charges, DNS, production
 release and merging the migration into main. Full requirements, costs and operational
 details remain private; see [documentation](README.md) and [status](implementation-status.md).

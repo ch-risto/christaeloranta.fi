@@ -33,10 +33,14 @@ does not need final design approval before foundation work.
 
 M0 was owner-approved, merged and verified on the existing Vercel production
 site. M1 PR #4 was separately approved and released at `b0ff14c` after owner
-manual review and release checks. Phase 1A is now authorized locally: migrate the
-portfolio, retain M1 behavior, exercise real workerd in local/CI tests and prepare
-a protected hosted-test procedure. Stop at a reviewable PR. External deployment,
-credentials, services, migration merge and production routing need new approval.
+manual review and release checks. The owner accepted local phase 1A in PR #5 at
+`4665bf4` on 2026-12-07 and authorized the separate protected Free test. Follow the
+private guide: denying bootstrap, verified Worker-specific Access, owner-reviewed
+deployment environment and exact source approval before application publication.
+Verify hosted behavior, resource limits and a test-Worker rollback, then prepare a
+reviewable production cutover plan and stop. Account and credential actions are
+owner-performed or individually approved. Migration merge, other services and
+production routing need separate approval.
 
 Phase 1B webshop foundation remains unstarted. Its scope includes a bounded
 decision on whether the contact form can share the planned Resend integration.

@@ -1,18 +1,18 @@
 # Implementation status
 
-Classification: public. Updated 2026-12-06. Migration base: `b0ff14c`.
+Classification: public. Updated 2026-12-09. Migration base: `b0ff14c`.
 
-| Work                                      | Status                                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------- |
-| Phase 0                                   | Closed; owner review completed                                            |
-| Gate A: architecture and complete plan    | Conditionally accepted by owner on 2026-12-06                             |
-| M0 toolchain maintenance                  | PR #2 approved, merged and Vercel production verified at `7a839a5`        |
-| M1 site maintenance                       | PR #4 approved, merged and Vercel production verified at `b0ff14c`        |
-| 1A existing-site Cloudflare migration     | Local implementation and regression checks; separate PR, no hosted deploy |
-| Gate B: technical foundation              | Open; hosted runtime and integration verification required                |
-| Gate C: complete-scope production release | Not approved                                                              |
-| Private documentation repository          | Principle accepted; creation and access not authorized                    |
-| Services and paid subscriptions           | Separate activation approval required                                     |
+| Work                                      | Status                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------- |
+| Phase 0                                   | Closed; owner review completed                                             |
+| Gate A: architecture and complete plan    | Conditionally accepted by owner on 2026-12-06                              |
+| M0 toolchain maintenance                  | PR #2 approved, merged and Vercel production verified at `7a839a5`         |
+| M1 site maintenance                       | PR #4 approved, merged and Vercel production verified at `b0ff14c`         |
+| 1A existing-site Cloudflare migration     | Local PR #5 accepted; protected Free test authorized, hosted setup pending |
+| Gate B: technical foundation              | Open; hosted runtime and integration verification required                 |
+| Gate C: complete-scope production release | Not approved                                                               |
+| Private documentation repository          | Principle accepted; creation and access not authorized                     |
+| Services and paid subscriptions           | Bounded Free test authorized; other activations need separate approval     |
 
 M1 preserves the existing design, removes analytics, improves browser-based
 Web3Forms and its native POST fallback, adds security headers, native accordion
@@ -29,20 +29,32 @@ prerendered assets plus the SSR thank-you page in local workerd. No webshop
 integration or business logic is added. Sessions and remote bindings are disabled;
 existing images are optimized at build time without an Images binding.
 
-Nineteen regressions retain all thirteen M1 checks and add actual workerd asset,
-header, error/redirect, test-host noindex and deployment-configuration coverage.
+Twenty-four regressions retain all nineteen initial migration checks, including
+the thirteen M1 checks and actual workerd asset/header/error/redirect/noindex
+coverage. Five additional checks reject unsafe test-deployment manifests.
 The new dependency audit and its private triage are independent of the former
 Vercel exception. See [verification](test-report.md) for actual results and limits.
 
 Current production remains the released Vercel M1 deployment. Migration branch
 previews on Vercel intentionally fail before producing output for the wrong host;
 the existing integrations and production deployment are unchanged. CI validates
-the Cloudflare build without deployment credentials or a deploy step.
+the Cloudflare build without deployment credentials. The migration workflow now
+also defines a manual test-deploy job, guarded by exact source approval and a
+protected environment. Push and PR runs cannot execute it; environment protection
+and Access must be verified before enabling its approval marker.
 
-The next decision is a separately approved protected Cloudflare test deployment,
-including its account permissions and access protection. Local checks do not
-prove hosted TLS, Access, quotas or provider behavior. Do not merge this branch
-or change production routing from this task. Gate A stays conditional; B/C stay open.
+On 2026-12-07 the owner approved the local implementation at `4665bf4` and the
+separate protected Workers Free test. The owner reported bootstrap publication;
+read-only hosted checks on 2026-12-09 confirmed anonymous Access redirects and
+the intended Worker-specific policy, disabled previews and absence of custom
+domains/routes. The owner signed in and the hosted bootstrap's denying response
+and no-store/noindex headers were verified. The protected deployment environment
+and exact updated source approval remain pending. Account/credential
+steps remain owner-performed or individually approved. The portfolio application,
+hosted CPU/quotas and version rollback have not yet been verified. Local checks
+do not prove hosted provider behavior. After hosted verification, prepare a separate
+production cutover proposal. Do not merge this branch or change production routing
+from this task. Gate A stays conditional; B/C stay open.
 
 Phase 1B remains unstarted. It includes a bounded decision on sharing the webshop's
 planned email integration with the contact form. Same-origin sending, server
