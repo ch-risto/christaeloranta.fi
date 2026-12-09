@@ -1,5 +1,63 @@
 # Verification record
 
+## Accepted hosted test and production preparation, 2026-12-10
+
+The owner accepted the protected deployment at `0e9412c`, its 24/24 CI tests,
+162 hosted assertions, Access protection, two-way recovery exercise and approval
+closure. The owner separately authorized and activated Workers Paid and approved
+bounded runtime verification and concrete production preparation. The existing
+application version passed a six-request SSR/404 sample with no runtime errors;
+provider CPU was recorded per invocation. The owner applied a bounded Worker CPU
+limit and the saved setting was verified. This does not certify future webshop
+capacity or a cold-start distribution.
+
+The prepared shared deployment job uses distinct targets and protected environments:
+test only from the migration branch, production only from main, exact approved
+SHA and approval marker, successful same-run CI and owner environment approval.
+Only its final step receives the selected environment's credential. Production
+has no public source URL or routing and has a bounded CPU limit. Invocation
+request logs and traces are disabled; provider aggregate metrics remain available.
+Both manifests passed Wrangler dry-run with only Static Assets.
+
+In the isolated public-source copy, formatting, lint, typecheck (33 files, zero
+diagnostics), build and 28/28 regressions passed. The existing locked installation
+was reused; dependencies were not updated. Remote CI must belong to the new
+reviewed preparation commit; the earlier deployment run is not its evidence.
+No production deployment, merge or domain/integration change has occurred.
+
+The historical results below retain their dates and scope.
+
+## Protected application test, 2026-12-09
+
+The owner separately approved source `0e9412c`. Its
+[manual CI/deployment run](https://github.com/ch-risto/christaeloranta.fi/actions/runs/48361492831)
+passed validation, including 24/24 regressions, and visibly waited for the protected
+environment's owner approval before deploying. Application content remained behind
+Worker-specific Access; sampled anonymous HTML/SSR/assets required authentication
+and the disabled version URL returned 404.
+
+Authenticated hosted checks passed 162 assertions across sanitized GET-only network
+captures: four pages, headers/CSP hashes, canonical/JSON-LD, redirects and query
+preservation, private/unknown 404s, images/CSS, all nine fonts, CV byte identity,
+robots and sitemaps. Empty-form validation sent no message. Bounded desktop and
+392 px mobile-emulation checks confirmed layout, menu navigation and keyboard
+operation; this is not physical-device, cross-browser or comprehensive accessibility
+certification. No new real contact message was sent.
+
+Provider CPU/error/quota metrics were read for the deployed app. No runtime errors
+were observed in the small sample, but adequate Free CPU margin for production
+was not established. A real version rollback to the denying bootstrap and return
+to the same application version passed: the bootstrap denied requests, restored
+root/SSR pages returned 200, and anonymous Access protection remained in place.
+Previews remained disabled and no custom domains or routes were added. The owner
+closed temporary deployment approval and its disabled state was independently
+verified. No additional application release was started.
+Private evidence and the proposed cutover sequence stay outside public history.
+Production remains on Vercel; no migration merge, routing or integration change.
+
+The earlier sections below retain their original scope; their pending deployment
+statements are superseded by this current record.
+
 ## Protected bootstrap checks, 2026-12-09
 
 Read-only checks confirmed anonymous Access redirects on the root, SSR and

@@ -63,24 +63,31 @@ jobs:
       - name: Regression tests against built output
         run: npm test
 
-  deploy-test:
-    name: Deploy reviewed test commit
+  deploy-reviewed:
+    name: Deploy reviewed portfolio commit
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.repository == 'ch-risto/christaeloranta.fi' &&
-      github.ref == 'refs/heads/migration/cloudflare-workers' &&
-      vars.CF_TEST_DEPLOY_APPROVED == 'true' &&
-      vars.CF_TEST_APPROVED_SHA == github.sha
+      (
+        (github.ref == 'refs/heads/migration/cloudflare-workers' &&
+         vars.CF_TEST_DEPLOY_APPROVED == 'true' &&
+         vars.CF_TEST_APPROVED_SHA == github.sha) ||
+        (github.ref == 'refs/heads/main' &&
+         vars.CF_PRODUCTION_DEPLOY_APPROVED == 'true' &&
+         vars.CF_PRODUCTION_APPROVED_SHA == github.sha)
+      )
     needs: validate-and-build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment: cloudflare-test
+    environment: ${{ github.ref == 'refs/heads/main' && 'cloudflare-production' || 'cloudflare-test' }}
     concurrency:
-      group: cloudflare-test
+      group: ${{ github.ref == 'refs/heads/main' && 'cloudflare-production' || 'cloudflare-test' }}
       cancel-in-progress: false
     permissions:
       contents: read
     env:
+      DEPLOY_TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'test' }}
+      APPROVED_SHA: ${{ github.ref == 'refs/heads/main' && vars.CF_PRODUCTION_APPROVED_SHA || vars.CF_TEST_APPROVED_SHA }}
       HUSKY: '0'
       ASTRO_TELEMETRY_DISABLED: '1'
       WRANGLER_SEND_METRICS: 'false'
@@ -96,7 +103,6 @@ jobs:
 
       - name: Verify reviewed commit
         env:
-          APPROVED_SHA: ${{ vars.CF_TEST_APPROVED_SHA }}
           RUN_SHA: ${{ github.sha }}
         shell: bash
         run: |
@@ -115,10 +121,10 @@ jobs:
       - name: Build the reviewed source
         run: npm run build
 
-      - name: Prepare only the protected test target
-        run: node scripts/prepare-cloudflare-test.mjs
+      - name: Prepare only the reviewed target
+        run: node scripts/prepare-cloudflare-deployment.mjs "$DEPLOY_TARGET"
 
-      - name: Deploy after owner verified Access and approved this SHA
+      - name: Deploy after owner reviewed this target and SHA
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -126,4 +132,10 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          node node_modules/wrangler/bin/wrangler.js deploy --config dist/server/wrangler.test.json
+          if [ "$DEPLOY_TARGET" = production ]; then
+            manifest=dist/server/wrangler.production.json
+          else
+            test "$DEPLOY_TARGET" = test
+            manifest=dist/server/wrangler.test.json
+          fi
+          node node_modules/wrangler/bin/wrangler.js deploy --config "$manifest"

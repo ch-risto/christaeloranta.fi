@@ -31,6 +31,14 @@ does not need final design approval before foundation work.
 
 ## Current maintenance sequence
 
+On 2026-12-10 the owner accepted the completed protected 1A hosted test and
+authorized Workers Paid, bounded runtime checks and concrete production
+preparation. A shared pipeline and separate production target/environment are
+prepared before the owner reviews the exact cutover package. Main merge, Vercel
+autodeploy changes, production deployment and domain attachment require that
+later explicit approval. Phase 1A closes only after the public rollout passes;
+phase 1B remains unstarted. Earlier setup instructions below retain their dates.
+
 M0 was owner-approved, merged and verified on the existing Vercel production
 site. M1 PR #4 was separately approved and released at `b0ff14c` after owner
 manual review and release checks. The owner accepted local phase 1A in PR #5 at

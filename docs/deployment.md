@@ -1,6 +1,6 @@
 # Deployment approval
 
-Classification: public. Updated 2026-12-07.
+Classification: public. Updated 2026-12-10.
 
 M0 PR #2 and M1 PR #4 received separate owner merge/release approval. M1's
 Vercel production release was verified at `b0ff14c`, including public pages,
@@ -48,10 +48,39 @@ approved media/payment flows; do not broaden them preemptively.
 Keep `.dev.vars*`, `.env*`, `.wrangler`, private documents and credentials out of
 Git, public assets and artifacts. Do not copy production values into local tests.
 Remote bindings are disabled. CI has read-only GitHub permissions, locked installs
-and runtime regressions. Only the final step of the guarded manual test-deploy job
+and runtime regressions. Only the final step of the guarded manual deployment job
 can receive the protected environment's deployment credential.
 
-## Authorized protected test, setup pending
+## Production preparation, authorized 2026-12-10
+
+The owner accepted the completed protected test and authorized Workers Paid,
+bounded runtime verification and concrete cutover preparation. This does not
+authorize main merge, changes to Vercel automation, production application
+deployment or domain/DNS attachment. Request those together with the reviewed
+source SHA, current routing snapshot, execution sequence and verified return path.
+
+One `deploy-reviewed` job serves both targets. Manual dispatch from the migration
+branch selects `cloudflare-test`; main selects `cloudflare-production`. Each
+requires its own enabled repository approval marker and exact approved SHA,
+successful CI in the same run and the selected environment's owner approval.
+Both environments must restrict their branches and disable admin bypass. Keep
+distinct Worker-scoped credentials under the same environment-secret key;
+install/build receive none. No push or pull request can deploy.
+
+`scripts/prepare-cloudflare-deployment.mjs test|production` validates the built
+portfolio configuration and writes only the selected target manifest. The older
+test command delegates to this shared validator. Both targets have a bounded
+CPU budget. Production uses a distinct Worker with `workers_dev=false`,
+`preview_urls=false`, no routes and only ASSETS. Query-string redaction is enabled;
+invocation request logs and traces are disabled. Existing test Access remains.
+The public hostname remains canonical and thank-you remains noindex.
+
+Account, token, secret and billing operations remain owner-performed. Prepare
+the production environment and existing-Worker-scoped token without enabling
+the production approval marker. No application is deployed during preparation.
+Do not merge until the reversible Vercel autodeploy control has been verified.
+
+## Accepted protected test, historical setup
 
 On 2026-12-07 the owner accepted local phase 1A at `4665bf4` and authorized the
 private guide's separate protected Workers Free test. The scope includes necessary
@@ -60,11 +89,16 @@ GitHub environment, a time-limited test-Worker-only deployment token, hosted tes
 and a test-Worker version rollback. It is a bounded Access exception for 1A.
 Account, agreement, payment, MFA, API-token and secret steps are owner-performed
 or individually approved. No additional Git integration is needed. Actual account
-setup still requires separate evidence. Worker-specific protection and the
-authenticated denying bootstrap were checked on 2026-12-09; deployment-environment
-protection and credentials remain pending.
+setup requires separate evidence. Worker-specific protection and the authenticated
+denying bootstrap were checked on 2026-12-09. Environment protection, a real
+approval wait and the owner's approval were verified before deploying the
+separately approved source `0e9412c`. The protected application deployment and
+hosted regressions succeeded. A real version rollback to the bootstrap and return
+to the same application version passed with Access retained. Provider metrics
+were collected; production CPU capacity acceptance remains open. The owner closed
+the temporary deployment-approval marker and its disabled state was verified.
 
-The migration workflow's `deploy-test` job runs only on manual dispatch from the
+The original `deploy-test` job ran only on manual dispatch from the
 exact migration branch in the intended repository. Both the repository's approval
 marker and full approved commit SHA must match; successful validation in the same
 run precedes the environment approval. Checkout pins that SHA. Install/build
