@@ -23,8 +23,11 @@ src/
 │   └── form/       # Contact form and inputs
 ├── layouts/        # Page wrappers
 ├── pages/          # File-based routing — each file becomes a URL
+├── server/db/      # Internal transaction boundary; no hosted connection enabled
 └── styles/         # Global CSS and font definitions
 public/             # Static files served as-is (robots.txt, images)
+migrations/         # Reviewed transactional database foundation
+tests/db/           # Disposable real-PostgreSQL integration tests
 ```
 
 ## Commands
@@ -71,6 +74,31 @@ built site. Tests load no environment
 files, persist no data and never send external messages. `.gitattributes` keeps text checkouts in LF format, including
 on Windows; no global Git or fnm configuration change is needed.
 
+`npm run test:db` creates a disposable PostgreSQL cluster on loopback with only
+fictional data, tests the foundation migrations/RLS/transactions, then stops
+and removes that cluster. It never uses an existing server or a database URL.
+Point `ATELIER_TEST_PG_BIN` at an already installed PostgreSQL binary directory;
+Windows otherwise checks `C:\Program Files\PostgreSQL\17\bin`, and Unix uses
+`pg_config --bindir`. CI uses the Ubuntu runner's PostgreSQL 16 binaries.
+Do not install or change a global database service automatically.
+
+The local foundation has no hosted binding or active schedule. Its combined
+Astro Worker delegates ordinary traffic to Astro; protected integration probes
+require explicit test configuration. `scripts/migrate.mjs` exports a
+checksum-checked transactional migration runner. Provision restricted application,
+jobs and migration roles separately in an approved environment. Migration 0002
+requires the provider-owned Auth session table and narrow migration-owner read
+permission; it never creates or replaces provider Auth tables. Disposable tests
+create an explicit fictional stand-in. Never apply these migrations to an
+unreviewed or production database.
+
+`withTransaction` accepts internal server context. Managed signature/identity
+verification, current application authorization and RLS are separate layers;
+calling the transaction helper alone does not authenticate anyone. Tests cover
+local signed identity/MFA contracts, revocable access, durable events, media
+boundaries and dump/restore. Real provider MFA/recovery, hosted TLS/Hyperdrive,
+Storage, webhook delivery, email, Cron and independent monitoring remain gates.
+
 The current form uses Web3Forms directly from the browser, including a native
 POST fallback. Its browser validation, timeout and honeypot are not server-side
 abuse guarantees. A same-origin sender is a separate approved scope decision.
@@ -86,6 +114,8 @@ same-run CI and protected-environment owner approval. Public HTTP/TLS, owner
 browser checks and provider runtime review passed. Phase 1A is complete.
 Vercel M1 is retained as the return path and still handles the apex redirect.
 Its automatic builds are paused. Workers source and preview URLs remain disabled;
-the separate test hostname remains protected by Access. Phase 1B has not started
-and gates B/C remain open. See [status](docs/implementation-status.md) and
+the separate test hostname remains protected by Access. Local phase 1B was
+authorized on 2026-12-18 after the encrypted private-document backup and recovery
+test, which both passed. The database foundation is in progress; gates B/C remain
+open. See [status](docs/implementation-status.md) and
 [deployment](docs/deployment.md).

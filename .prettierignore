@@ -9,6 +9,8 @@ node_modules
 
 # Private inputs must not enter public formatting reports
 /atelier-spec.md
+/atelier-spec*.md
+/atelier-spec *.md
 /ateljee-codex-toteutusmaarittely.md
 /docs/atelier-spec.md
 /docs/ateljee-codex-toteutusmaarittely.md

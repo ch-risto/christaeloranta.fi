@@ -18,7 +18,10 @@ temporary deployment approval is closed afterwards.
 
 Independent encrypted private-document backup and a successful recovery test
 are prerequisites for broader work. Ignored local files are not backups.
-Phase 1B has not started and gates B/C remain open.
+Local phase 1B was authorized on 2026-12-18 after that prerequisite passes;
+backup/recovery passed on 2026-12-18. Local phase 1B is in progress and gates B/C remain
+open. The private maintenance guide records the bounded procedure and actual
+verification status. A private documentation repository is not a start condition.
 
 Managed services reduce infrastructure work, while application security updates,
 business consistency and incident response remain maintainer responsibilities.

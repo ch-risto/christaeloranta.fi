@@ -63,6 +63,11 @@ jobs:
       - name: Regression tests against built output
         run: npm test
 
+      - name: PostgreSQL foundation tests with an isolated fictional cluster
+        env:
+          ATELIER_TEST_PG_BIN: /usr/lib/postgresql/16/bin
+        run: npm run test:db
+
   deploy-reviewed:
     name: Deploy reviewed portfolio commit
     if: >-

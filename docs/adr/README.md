@@ -14,8 +14,10 @@ concrete preparation. On 2026-12-18 the owner separately approved PR #5's merge
 and the portfolio production cutover. Release `1a56d0d` now serves www on Workers;
 public HTTP/TLS, owner browser checks and provider runtime review passed.
 Phase 1A is complete. The private ADR records approval, evidence and recovery scope.
-Phase 1B has not started, gates B/C remain open, and independent encrypted
-private-document backup with a recovery test precedes broader work.
+Specification v1.3 and local phase 1B were approved on 2026-12-18, conditional
+on independent encrypted private-document backup and a successful recovery test.
+That prerequisite passed on 2026-12-18. Local 1B is in progress; gates B/C remain open.
+Hosted tests, service activation and releases need separate approvals.
 
 Record the approval date, scope, conditions and supporting evidence. Mark only
 decisions actually accepted by the owner as accepted; retain proposed status for

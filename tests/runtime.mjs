@@ -22,6 +22,7 @@ export async function startRuntime() {
       logLevel: 'error',
       experimental: {
         forceLocal: true,
+        testScheduled: true,
         disableDevRegistry: true,
         disableExperimentalWarning: true,
         watch: false,

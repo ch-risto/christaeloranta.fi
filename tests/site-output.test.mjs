@@ -181,9 +181,20 @@ test('workerd serves every built font and CV, robots and sitemap', async () => {
   }
 });
 
+test('built combined Worker keeps its unconfigured scheduler closed', async () => {
+  const response = await runtime.fetch(
+    '/cdn-cgi/local/scheduled?cron=*+*+*+*+*',
+  );
+  assert.equal(response.status, 200);
+  await response.body?.cancel();
+});
+
 test('workerd returns 404 for unknown paths and private/build inputs', async () => {
   for (const route of [
     '/not-a-real-route',
+    '/__foundation/health',
+    '/__foundation/admin-check',
+    '/__foundation/stripe',
     '/atelier-spec.md',
     '/docs/private/test-report.md',
     '/.env',

@@ -14,7 +14,11 @@ On 2026-12-18 the owner separately approved PR #5's merge and the portfolio
 production cutover. The www site now runs on Workers at release `1a56d0d`;
 public HTTP/TLS, owner browser checks and provider runtime review passed.
 Phase 1A is complete. Vercel M1 remains the return path and handles
-the unchanged apex redirect. Phase 1B has not started. Foundation
+the unchanged apex redirect. Local phase 1B was authorized on 2026-12-18,
+conditional on verified encrypted private-document backup and recovery. Both
+passed on 2026-12-18. The first local database increment was accepted as the
+development basis; local identity, access and integration foundations are now
+under verification in draft PR #9. Foundation
 acceptance (gate B), other service activation, paid subscriptions and production
 release (gate C) remain separate approvals. The earlier local
 [compatibility experiment](https://github.com/ch-risto/christaeloranta.fi/blob/f2f9ced/research/cloudflare-poc/README.md)
@@ -40,7 +44,8 @@ deployed foundation.
 | [Existing AI accessibility notes](ai-accessibility.md)      | Previous website research                        |
 
 The authoritative, owner-approved specification is currently the local ignored
-`../atelier-spec.md`, version 1.2 dated 2026-12-05. The older local
+`../atelier-spec.md`, version 1.3 approved on 2026-12-18. Its checksum and approval
+evidence are maintained privately. The older local
 `../ateljee-codex-toteutusmaarittely.md` is also private. Neither file belongs in
 this public repository. Existing approved business requirements remain authoritative.
 
@@ -50,7 +55,8 @@ ignored, contains no application source, and is not included in website assets.
 Cloud agents must obtain the specification and internal documents through an
 owner-approved private channel; cloning this repository does not provide them.
 
-The owner approves permanent private storage. Until then, these local documents
-are working copies, not a durable or independently backed-up archive. Do not move
+The owner approves permanent private storage. These local documents remain
+working copies; an independent encrypted snapshot and recovery were verified on
+2026-12-18. Maintain that backup separately from the checkout. Do not move
 them into `public/`, bundle them, or paste them into public issues or pull requests.
 The maintainer updates both public status and the private evidence after each stage.

@@ -28,7 +28,11 @@ fixtures and empty-form validation do not prove external email receipt.
 Browser Web3Forms remains by the owner's scope decision. Phase 1B includes the
 separate decision about sharing the planned email integration; no sender or
 webshop service is activated by this portfolio release. No webshop administration
-interface exists yet. Gates B/C remain open, and phase 1B has not started.
+interface exists yet. Gates B/C remain open. Local phase 1B was authorized on
+2026-12-18 after verified encrypted private-document backup and recovery;
+that prerequisite passed on 2026-12-18 and local phase 1B is in progress. No further general
+start approval is needed. Service activation and releases
+retain their separate approval boundaries.
 
 Before broader work, create an owner-approved independent encrypted backup of
 the private specification and documents and prove recovery. Ignored local files
