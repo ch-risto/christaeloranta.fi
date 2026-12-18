@@ -41,6 +41,8 @@ pnpm-debug.log*
 
 /ateljee-codex-toteutusmaarittely.md
 /atelier-spec.md
+/atelier-spec*.md
+/atelier-spec *.md
 /docs/atelier-spec.md
 /docs/ateljee-codex-toteutusmaarittely.md
 

@@ -2,18 +2,18 @@
 
 Classification: public. Updated 2026-12-18. Portfolio release: `1a56d0d`.
 
-| Work                                      | Status                                                                      |
-| ----------------------------------------- | --------------------------------------------------------------------------- |
-| Phase 0                                   | Closed; owner review completed                                              |
-| Gate A: architecture and complete plan    | Conditionally accepted on 2026-12-06                                        |
-| M0 toolchain maintenance                  | PR #2 released and verified at `7a839a5`                                    |
-| M1 site maintenance                       | PR #4 released and verified at `b0ff14c`; retained on Vercel                |
-| 1A existing-site Cloudflare migration     | Complete; public production verified on 2026-12-18                          |
-| Gate B: technical foundation              | Open; the portfolio release does not accept webshop integrations            |
-| Gate C: complete-scope production release | Open; not approved                                                          |
-| Phase 1B webshop foundation               | Not started or authorized                                                   |
-| Private documentation continuity          | Independent encrypted backup and recovery test required before broader work |
-| Services and subscriptions                | Previously approved Workers Paid; no new services activated                 |
+| Work                                      | Status                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| Phase 0                                   | Closed; owner review completed                                                    |
+| Gate A: architecture and complete plan    | Conditionally accepted on 2026-12-06                                              |
+| M0 toolchain maintenance                  | PR #2 released and verified at `7a839a5`                                          |
+| M1 site maintenance                       | PR #4 released and verified at `b0ff14c`; retained on Vercel                      |
+| 1A existing-site Cloudflare migration     | Complete; public production verified on 2026-12-18                                |
+| Gate B: technical foundation              | Open; the portfolio release does not accept webshop integrations                  |
+| Gate C: complete-scope production release | Open; not approved                                                                |
+| Phase 1B webshop foundation               | Local database foundation in progress; hosted integrations unverified             |
+| Private documentation continuity          | Encrypted independent backup and all 38 documents restored/verified on 2026-12-18 |
+| Services and subscriptions                | Previously approved Workers Paid; no new services activated                       |
 
 On 2026-12-18 the owner approved PR #5 head `c325a6c` against base `b0ff14c`,
 its merge commit, the reversible Vercel build pause, production publication and
@@ -57,4 +57,22 @@ Before any broader implementation, independently back up the private specificati
 and documents with encryption and prove recovery. Ignored files are not backups.
 Private repository creation and new services require separate approval. Phase 1B
 includes the separately scoped shared-email decision; browser Web3Forms stays
-until that decision. The approved webshop specification is unchanged.
+until that decision. Specification v1.3 was accepted on 2026-12-18. The same
+instruction authorizes local phase 1B once the backup/recovery prerequisite
+passes, without another general start approval. The owner selected the backup
+destination and supplied the password locally. The independent encrypted copy,
+separate restore, all 38 document hashes, manifest and archive were verified on
+2026-12-18. Local database foundation work has started. Hosted service activation, integration tests, merge and
+deployment retain their separate approval boundaries. Gate B remains open.
+
+The first local database increment provides checksum-checked transactional
+migrations, an internal transaction boundary, a restricted runtime role and
+RLS-protected membership/audit tables. Its 10 real PostgreSQL checks and the
+28 existing local Worker regressions passed, alongside formatting, lint,
+typecheck and build. The local binary is 17rc1; CI on stable PostgreSQL 16 and
+all hosted integration gates are still unverified. No managed login/MFA,
+customer authorization, payment, media, jobs or email foundation is complete.
+Next: verified managed identity and revocable server authorization, then the
+approved inbox/outbox and integration foundations. No further general local
+start approval is required; external service/account and release approvals remain
+separate. Dependent functional stages wait for gate B.

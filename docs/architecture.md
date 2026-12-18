@@ -30,7 +30,9 @@ resource authorization.
 No database, payment, email or background-job integration is activated. Existing
 images use build-time optimization; sessions and remote bindings are disabled.
 The portfolio release does not accept the full technical foundation or webshop
-release: gates B/C remain open, phase 1B is unstarted, and other services,
+release: gates B/C remain open. Local phase 1B was authorized on 2026-12-18
+after verified encrypted private-document backup and recovery. Both passed on
+2026-12-18; local 1B is in progress. Other services,
 charges and future production changes require separate approval. Independent
 encrypted private-document backup and a recovery test precede broader work.
 Full requirements, costs and operational

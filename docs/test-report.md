@@ -1,5 +1,39 @@
 # Verification record
 
+## First local database foundation increment, 2026-12-18
+
+In the updated isolated source export, `format:check`, lint, typecheck
+(37 files, zero diagnostics), build, all 28 existing Worker regressions and
+all 10 PostgreSQL foundation checks passed. The database checks cover migration
+repeatability/checksum history, DDL and data rollback, restricted runtime roles,
+RLS denial, membership revocation, pooled and concurrent actor isolation, and
+recovery after a terminated connection. Fixtures create and remove their own
+loopback cluster; they do not connect to existing databases or use production
+credentials.
+
+The installed local binary reports PostgreSQL **17rc1**. This is bounded local
+evidence, not acceptance of a production database version. CI is configured to
+repeat the checks with the Ubuntu runner's stable PostgreSQL 16 binaries; that
+new Linux run has not been performed. No Supabase/Hyperdrive/TLS or managed
+login/MFA integration has been verified. Internal transaction actor fixtures
+are not identity verification. Gate B remains open and phase 1B is incomplete.
+
+## Private-document continuity preparation, 2026-12-18
+
+The current documentation and ignore-rule changes were checked in an isolated
+export of 123 tracked public files, without Git metadata, private documents,
+real environment files or production credentials. Node 24.23.0/npm 11.21.3,
+locked `npm ci`, formatting, lint, typecheck (33 files, zero diagnostics), build
+and all 28 existing local Worker regressions passed. The build retained the
+existing Shiki/CSP configuration warning; no application or CSP input changed.
+No hosted CI, deployment or new external message was performed.
+
+Specification v1.3 acceptance and the conditional local 1B authorization are
+recorded. The encrypted independent document backup and separate-directory
+recovery passed, including all 38 document hashes, the manifest and archive.
+Local foundation implementation is now authorized; gates B/C remain open. Local website
+regressions do not establish hosted foundation acceptance.
+
 ## Portfolio production cutover, 2026-12-18
 
 The owner approved PR #5 head `c325a6c` against base `b0ff14c`. Merge `1a56d0d`

@@ -48,7 +48,12 @@ Independent encrypted private-document backup and a recovery test are required
 before broader implementation. Private repository creation, new services and
 future production changes need their own approval.
 
-Phase 1B webshop foundation remains unstarted. Its scope includes a bounded
+The owner authorized local phase 1B on 2026-12-18 after verified encrypted
+private-document backup and recovery. Both passed on 2026-12-18; no
+further general start approval is needed. Specification v1.3
+is accepted; the approved architecture and stage order remain in effect.
+Hosted tests, service activation and releases retain their separate approvals.
+Local phase 1B has started with the database foundation. Its scope includes a bounded
 decision on whether the contact form can share the planned Resend integration.
 Retain browser Web3Forms during 1A. Any future replacement needs server validation,
 request limits, abuse protection, privacy review and accessible failure handling;

@@ -46,11 +46,14 @@ recovery procedure for essential regressions; a Worker version rollback alone
 does not restore Vercel routing.
 
 Gate B (verified technical foundation) and gate C (complete webshop release)
-remain open. Phase 1B and functional webshop increments are not authorized.
-Independent encrypted backup of the private specification/documents and a
-successful recovery test are prerequisites for the next broader implementation.
+remain open. On 2026-12-18 the owner accepted specification v1.3 and authorized
+local phase 1B after independent encrypted private-document backup and a
+successful recovery test. Both were verified on 2026-12-18; local 1B is now
+authorized and in progress, without further general start approval. Dependent functional webshop
+increments wait for gate B acceptance; hosted tests and releases need their
+separate approvals.
 Do not create a private repository, activate new services, remove Vercel projects,
-change the webshop specification or make further production/account changes
+change the approved webshop requirements or make further production/account changes
 without the required separate approval. Account, contract, payment, MFA,
 API-token and secret operations are owner-performed or individually approved.
 Keep browser-based Web3Forms; assess a shared email sender in 1B before changing it.
