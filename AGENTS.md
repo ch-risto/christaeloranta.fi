@@ -23,16 +23,29 @@ Read docs/README.md for the documentation map and classification.
 On 2026-12-06 the owner conditionally accepted gate A and the complete plan.
 Phase 0 is closed. The owner separately approved M0 PR #2, its merge and the
 existing Vercel production release. M0 was released and verified at `7a839a5`.
-The owner then authorized M1 existing-site maintenance on
-`maintenance/m1-site-quality`. M1 must stop at its own reviewable PR; its merge
-and production release require separate approval.
+The owner separately approved M1 PR #4 and its Vercel release. M1 was released
+and verified at `b0ff14c`; the owner reported no corrections in manual review.
+On 2026-12-07 the owner accepted the local phase 1A implementation in PR #5 at
+`4665bf4` and authorized the separate protected Cloudflare Free test deployment
+described in the private guide. Prepare the manual deployment job on
+`migration/cloudflare-workers`; require successful CI for the exact approved
+commit, an owner-reviewed GitHub environment and verified Worker-specific Access
+before publishing application content. Start with a denying bootstrap, restrict
+Access to the owner's explicit identity, disable preview URLs and use only a
+time-limited token scoped to the existing test Worker. Test hosted behavior,
+Free CPU/quotas and a test-Worker version rollback; prepare a separate reviewable
+production cutover plan, then stop. Account, contract, payment, MFA, API-token
+and secret operations are owner-performed or require action-specific approval.
 
 Gate B (verified technical foundation) and gate C (complete webshop release)
-remain open. After M1 review/release, the planned sequence is 1A existing-site
-Cloudflare migration, then 1B webshop foundation, gate B and functional increments.
-Do not start Cloudflare migration or webshop implementation from M1 authorization.
-DNS changes, repository settings, new services/subscriptions and private-document
-repository creation remain outside the approved task.
+remain open. Phase 1B webshop foundation and functional increments are not
+authorized. Do not merge the migration branch or change production. The approved
+exception permits only the separate test Worker, Workers Free, necessary Zero
+Trust Free, Worker-specific Access and the protected GitHub test environment.
+Do not enable account-wide Access, paid services, Git integrations, DNS/custom
+domains/routes or changes to existing Vercel integrations. Private-document
+repository creation and unrelated repository settings remain outside scope.
+Keep browser-based Web3Forms; assess a shared email sender in 1B before changing it.
 
 Research uses isolated copies without production credentials. Keep architecture,
 foundation acceptance and release approvals distinct. Preserve the existing

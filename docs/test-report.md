@@ -1,48 +1,166 @@
 # Verification record
 
-## Release and maintenance update, 2026-12-06
+## Accepted hosted test and production preparation, 2026-12-10
 
-M0 PR #2 was merged at `7a839a5` with explicit owner release approval. Main's
-[Linux CI](https://github.com/ch-risto/christaeloranta.fi/actions/runs/47660588448)
-passed. The current Vercel production deployment was verified Ready with Node
-24.x. Public pages, images/fonts, CV, canonical data and sitemap passed bounded
-HTTP checks; the empty form was inspected without sending a message. The prior
-working production deployment remained an eligible rollback target. The owner
-performed the earlier M0 visual review; it is not an automated accessibility test.
+The owner accepted the protected deployment at `0e9412c`, its 24/24 CI tests,
+162 hosted assertions, Access protection, two-way recovery exercise and approval
+closure. The owner separately authorized and activated Workers Paid and approved
+bounded runtime verification and concrete production preparation. The existing
+application version passed a six-request SSR/404 sample with no runtime errors;
+provider CPU was recorded per invocation. The owner applied a bounded Worker CPU
+limit and the saved setting was verified. This does not certify future webshop
+capacity or a cold-start distribution.
 
-M1 removes GA, adds a native POST fallback and accessible Finnish form states,
-keeps the existing browser-side sender by explicit owner scope decision, adds
-CSP/security headers, native accordion controls, a skip link and thank-you
-noindex. Server-side form validation and abuse enforcement remain deferred.
-No replacement service or production M1 release is included.
+The prepared shared deployment job uses distinct targets and protected environments:
+test only from the migration branch, production only from main, exact approved
+SHA and approval marker, successful same-run CI and owner environment approval.
+Only its final step receives the selected environment's credential. Production
+has no public source URL or routing and has a bounded CPU limit. Invocation
+request logs and traces are disabled; provider aggregate metrics remain available.
+Both manifests passed Wrangler dry-run with only Static Assets.
 
-Local Node 24.23.0/npm 11.21.3 locked installation and normal lint, format,
-typecheck/build checks are recorded for this change. Thirteen bounded regression
-tests cover provider failures/timeouts/invalid responses, input bounds, built
-HTML/SSR CSP hashes, resources, form markup, native accordion, SEO and CV.
-Fixtures do not prove external message delivery or provider-side spam controls.
+In the isolated public-source copy, formatting, lint, typecheck (33 files, zero
+diagnostics), build and 28/28 regressions passed. The existing locked installation
+was reused; dependencies were not updated. Remote CI must belong to the new
+reviewed preparation commit; the earlier deployment run is not its evidence.
+No production deployment, merge or domain/integration change has occurred.
 
-Native Chrome checks confirmed the skip link's next focus target, accordion
-keyboard operation with and without JavaScript, and sampled reflow at 320 px.
-The local browser fixture confirmed Finnish field errors, loading/disabled state,
-retained values after provider errors/malformed responses/timeouts, and navigation
-to thank-you only after explicit fixture success. The private fixture intercepts
-browser fetch and native form action locally; that instrumentation is not shipped.
-The native no-JS POST and local fixture redirect also passed; reloading the
-thank-you page did not request resubmission. JavaScript was restored afterward.
-No real message was sent. Screen-reader use, cross-browser behavior and real
-provider delivery remain manual checks; they are not claimed as passed.
+The historical results below retain their dates and scope.
 
-Authenticated preview inspection confirmed the static-page header policy and
-the complete SSR CSP with hashes, frame protection and general security headers.
-It also identified a missing home-page header from an optional route matcher;
-an explicit root rule now covers it. Preview feedback injection is blocked by
-the site's CSP; the application policy is not widened for that optional toolbar.
-Normal HTTP probes were redirected to hosting authentication and are not
-represented as application passes. Preview noindex and hosting-managed HSTS
-are distinguished from the application's own indexing and header configuration.
+## Protected application test, 2026-12-09
 
-The historical reports below retain their original scope and limitations.
+The owner separately approved source `0e9412c`. Its
+[manual CI/deployment run](https://github.com/ch-risto/christaeloranta.fi/actions/runs/48361492831)
+passed validation, including 24/24 regressions, and visibly waited for the protected
+environment's owner approval before deploying. Application content remained behind
+Worker-specific Access; sampled anonymous HTML/SSR/assets required authentication
+and the disabled version URL returned 404.
+
+Authenticated hosted checks passed 162 assertions across sanitized GET-only network
+captures: four pages, headers/CSP hashes, canonical/JSON-LD, redirects and query
+preservation, private/unknown 404s, images/CSS, all nine fonts, CV byte identity,
+robots and sitemaps. Empty-form validation sent no message. Bounded desktop and
+392 px mobile-emulation checks confirmed layout, menu navigation and keyboard
+operation; this is not physical-device, cross-browser or comprehensive accessibility
+certification. No new real contact message was sent.
+
+Provider CPU/error/quota metrics were read for the deployed app. No runtime errors
+were observed in the small sample, but adequate Free CPU margin for production
+was not established. A real version rollback to the denying bootstrap and return
+to the same application version passed: the bootstrap denied requests, restored
+root/SSR pages returned 200, and anonymous Access protection remained in place.
+Previews remained disabled and no custom domains or routes were added. The owner
+closed temporary deployment approval and its disabled state was independently
+verified. No additional application release was started.
+Private evidence and the proposed cutover sequence stay outside public history.
+Production remains on Vercel; no migration merge, routing or integration change.
+
+The earlier sections below retain their original scope; their pending deployment
+statements are superseded by this current record.
+
+## Protected bootstrap checks, 2026-12-09
+
+Read-only checks confirmed anonymous Access redirects on the root, SSR and
+sampled asset paths. Dashboard inspection confirmed a single Worker-specific
+All traffic policy restricted to the owner's exact email, a one-hour session,
+disabled preview URLs and no custom domains or routes. After the owner signed in,
+the actual hosted bootstrap returned 403 with no-store and noindex headers.
+Application behavior remains unverified. No settings were saved,
+application deployed or contact message sent. Account details and evidence remain
+in the local private documentation.
+
+The current public-source snapshot passed format:check, lint, typecheck (32 files,
+zero diagnostics), build and 24/24 regressions again in the isolated copy on
+Node 24.23.0/npm 11.21.3. All 122 public source files were compared against the
+working tree. The existing locked installation was reused; npm ci was not rerun
+in this continuation. These local checks do not certify hosted CPU or quotas.
+
+## Protected-test workflow preparation, 2026-12-07
+
+The owner accepted the local migration in PR #5 at `4665bf4` and authorized its
+separate protected Free test. That commit's push and PR Linux CI were re-read and
+both were successful. The following deployment-workflow changes require their
+own source review and CI; the earlier runs do not certify them.
+
+A new isolated public-source copy without `.env`, private documents or hosting
+credentials passed normal `npm ci`, format:check, lint, typecheck (32 files, zero
+diagnostics), build and all 24 tests on Node 24.23.0/npm 11.21.3. All nineteen
+existing regressions remain; five new tests reject unsafe deployment manifests,
+including new bindings/schedules, routes/account overrides, unexpected source or
+asset paths and enabled source URLs. Workflow YAML parsing and a separate static
+inspection confirmed the manual event, repository/branch/SHA gates, same-run CI
+dependency, read-only permissions and final-step-only credential references.
+This is source validation, not proof of remote environment protection.
+
+The prepared test manifest passed Wrangler dry-run with only ASSETS and 39 static
+files. No application deployment or hosted Access/CPU/rollback result is claimed.
+The existing unused Shiki inline-style build warning remains; CSP was not weakened.
+Account-specific setup and evidence stay private. The current Vercel site was
+sampled read-only as the URL/canonical/HTTPS comparison baseline. Production
+routing and integrations were unchanged; no form was submitted.
+
+## Current release and local migration, 2026-12-06
+
+M0 PR #2 and M1 PR #4 were explicitly approved, merged and released on the
+existing Vercel site. M1 production at `b0ff14c` was Ready; its
+[main Linux CI](https://github.com/ch-risto/christaeloranta.fi/actions/runs/47687678119)
+passed. Four pages, 16 resource requests including nine fonts, CV byte identity,
+robots/sitemaps, canonical/Person data, analytics removal, static/SSR CSP hashes
+and general headers passed production HTTP checks. Only thank-you is noindex;
+it remains excluded from the sitemap. The previous known-good deployment remained
+available in the rollback dialog; no rollback was executed.
+
+The owner reported no corrections after checking home/about appearance, mobile
+layout/navigation, accordion appearance/opening, Finnish form errors, Tab/Enter,
+a real test-message send and email receipt, a brief screen-reader test and a
+second browser. These are owner-reported manual checks. Browser/reader identity
+and comprehensive WCAG conformance were not established by that report. The agent
+sent no new real message. Separate bounded production browser checks confirmed
+form validation, skip-link focus, accordion keyboard operation and mobile navigation.
+
+Phase 1A is a local portfolio migration based on that release. It uses Astro
+7.4.14, Cloudflare adapter 14.4.10, Wrangler 4.171.0 and workerd 1.20261201.1,
+with unchanged Node 24.23.0/npm 11.21.3. Normal locked installation, lint,
+format:check, typecheck and build passed locally; Astro checked 30 files with
+zero diagnostics. All nineteen regressions passed. Commit-specific Linux CI
+is attached to the migration PR and must pass independently.
+
+Nineteen regressions retain the thirteen M1 checks. Five contact-helper tests use
+fictional fetch responses; the remaining fourteen exercise or inspect the actual
+Cloudflare build and local workerd: four pages, inline/JSON-LD hashes, assets,
+fonts/CV, SEO, form markup, native accordion, static/SSR/error headers, 404/private
+paths, canonical redirects, test-host noindex, no unused service provisioning and
+an explicit refusal to build this branch on Vercel. No generated handler is run
+as a substitute Node server. No environment files or production credentials are
+loaded by the runtime tests.
+
+Normal `npm run dev` and `npm run preview` served home and SSR thank-you in local
+workerd. A native Chrome fixture test covered HTTP failure, malformed JSON,
+loading/disabled state, timeout, retained fields, explicit-success navigation,
+and native no-JS POST followed by a local 303 and SSR thank-you. Reloading did
+not resubmit. Five fictional POSTs stayed on loopback; the fixture's interception
+is private instrumentation and is not shipped. JavaScript and device emulation
+were restored. Unmodified built preview samples covered the existing typography,
+backgrounds, mobile menu/navigation, native accordion keyboard behavior and
+392/320 px reflow. This is bounded browser evidence, not cross-browser or full
+accessibility certification for the migration.
+
+The new dependency audit/triage is separate from the historical Vercel exception;
+no forced overrides or vendor patches are used. Build-time optimization needs no
+hosted Images service, and disabling sessions avoids automatic KV provisioning.
+Only the Static Assets binding is present. A local deployment dry run packaged
+the Worker without uploading it; no hosted deployment is claimed.
+
+Official documentation establishes the static `_headers` versus SSR middleware
+boundary. Local tests verify application responses, but cannot prove hosted
+Access protection, TLS, routing, CPU quotas, account permissions, rollback or
+external provider behavior. These remain the next approved hosted-test gate.
+The migration is not merged or deployed; the released Vercel site remains live.
+
+## Historical phase 0 and M0 records
+
+The reports below retain their original scope, dates and limitations; earlier
+approval statements are superseded by the current record above.
 
 ## Phase 0 and M0 pre-release history
 

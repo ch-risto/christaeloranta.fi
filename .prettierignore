@@ -3,6 +3,9 @@
 dist
 node_modules
 .vercel
+.wrangler
+.dev.vars
+.dev.vars.*
 
 # Private inputs must not enter public formatting reports
 /atelier-spec.md

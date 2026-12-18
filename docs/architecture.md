@@ -19,7 +19,12 @@ transfers, regions, recovery and hosted integration tests remain acceptance gate
 Vercel is the fallback if the foundation fails those gates; two production
 architectures will not be built in parallel.
 
-M0 updates the current Vercel application's toolchain only. It does not activate
-the target architecture. The owner separately approves services, charges, DNS,
-production release and merging into main. Full requirements, costs and operational
+M0 and M1 were separately approved and released on Vercel. The owner accepted
+local phase 1A in PR #5 and authorized its separate protected Free test on
+2026-12-07. Worker-specific Access is an approved bounded exception for this
+portfolio test; it does not replace future webshop resource authorization.
+No database, payment, email or background-job integration is activated. Existing
+images use build-time optimization; sessions and remote bindings are disabled.
+The owner separately approves other services, charges, DNS, production
+release and merging the migration into main. Full requirements, costs and operational
 details remain private; see [documentation](README.md) and [status](implementation-status.md).

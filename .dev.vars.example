@@ -1,0 +1,3 @@
+# This portfolio needs no private runtime secrets or external bindings.
+# Leave .dev.vars absent/empty. Never copy production .env files into tests.
+# The existing Web3Forms browser key is deliberately public, not a Worker secret.

@@ -6,14 +6,23 @@ import { getPersonSchema } from './src/data/schema.ts';
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 
 import sitemap from '@astrojs/sitemap';
+
+// The retained Vercel deployment is the rollback target. Its Git integration
+// may still try branch previews; stop before building Worker output for it.
+if (process.env.VERCEL === '1') {
+  throw new Error(
+    'This migration branch targets Cloudflare Workers. Vercel preview builds are intentionally stopped.',
+  );
+}
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.christaeloranta.fi',
   output: 'server',
+  session: false,
   security: {
     csp: {
       // Build-time hash also covers streamed SSR, before layout rendering.
@@ -50,5 +59,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  adapter: vercel(),
+  adapter: cloudflare({ imageService: 'compile', remoteBindings: false }),
 });
