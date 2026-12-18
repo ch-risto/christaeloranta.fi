@@ -18,8 +18,8 @@ plan. A later stage's safety prerequisites must exist before dependent operation
 are enabled. No real payment flow is published as a partial demo.
 
 Every increment updates status, ADRs, traceability, actual test evidence and the
-next concrete task. M0 and M1 were separately released; foundation acceptance and
-the Cloudflare rollout remain separate approvals.
+next concrete task. M0, M1 and the portfolio Cloudflare rollout were separately
+approved and released; technical-foundation acceptance remains a distinct gate.
 
 The final review distinguishes gate A (conditional architecture and plan), gate B
 (verified technical foundation in an approved test environment) and gate C
@@ -31,24 +31,22 @@ does not need final design approval before foundation work.
 
 ## Current maintenance sequence
 
-On 2026-12-10 the owner accepted the completed protected 1A hosted test and
-authorized Workers Paid, bounded runtime checks and concrete production
-preparation. A shared pipeline and separate production target/environment are
-prepared before the owner reviews the exact cutover package. Main merge, Vercel
-autodeploy changes, production deployment and domain attachment require that
-later explicit approval. Phase 1A closes only after the public rollout passes;
-phase 1B remains unstarted. Earlier setup instructions below retain their dates.
+M0 and M1 were separately released on Vercel. The protected 1A test, Access and
+two-way version recovery were accepted before production, followed by separately
+approved Workers Paid and bounded runtime verification.
 
-M0 was owner-approved, merged and verified on the existing Vercel production
-site. M1 PR #4 was separately approved and released at `b0ff14c` after owner
-manual review and release checks. The owner accepted local phase 1A in PR #5 at
-`4665bf4` on 2026-12-07 and authorized the separate protected Free test. Follow the
-private guide: denying bootstrap, verified Worker-specific Access, owner-reviewed
-deployment environment and exact source approval before application publication.
-Verify hosted behavior, resource limits and a test-Worker rollback, then prepare a
-reviewable production cutover plan and stop. Account and credential actions are
-owner-performed or individually approved. Migration merge, other services and
-production routing need separate approval.
+On 2026-12-18 the owner approved PR #5 and the reviewed portfolio cutover.
+Vercel builds were paused before merge; release `1a56d0d` passed same-run CI and
+protected-environment owner approval before publishing. Only www was attached
+to the production Worker. Public HTTP/TLS and owner browser checks passed;
+provider runtime review passed. Phase 1A is complete.
+Vercel M1 and its domain attachments remain the return path, and the apex retains
+its Vercel redirect. A later apex migration is a separate small task.
+
+Account and credential actions remain owner-performed or individually approved.
+Independent encrypted private-document backup and a recovery test are required
+before broader implementation. Private repository creation, new services and
+future production changes need their own approval.
 
 Phase 1B webshop foundation remains unstarted. Its scope includes a bounded
 decision on whether the contact form can share the planned Resend integration.

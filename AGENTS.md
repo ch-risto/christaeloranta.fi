@@ -20,31 +20,39 @@ Read docs/README.md for the documentation map and classification.
 
 ## Current approval gate
 
-On 2026-12-06 the owner conditionally accepted gate A and the complete plan.
-Phase 0 is closed. The owner separately approved M0 PR #2, its merge and the
-existing Vercel production release. M0 was released and verified at `7a839a5`.
-The owner separately approved M1 PR #4 and its Vercel release. M1 was released
-and verified at `b0ff14c`; the owner reported no corrections in manual review.
-On 2026-12-07 the owner accepted the local phase 1A implementation in PR #5 at
-`4665bf4` and authorized the separate protected Cloudflare Free test deployment
-described in the private guide. Prepare the manual deployment job on
-`migration/cloudflare-workers`; require successful CI for the exact approved
-commit, an owner-reviewed GitHub environment and verified Worker-specific Access
-before publishing application content. Start with a denying bootstrap, restrict
-Access to the owner's explicit identity, disable preview URLs and use only a
-time-limited token scoped to the existing test Worker. Test hosted behavior,
-Free CPU/quotas and a test-Worker version rollback; prepare a separate reviewable
-production cutover plan, then stop. Account, contract, payment, MFA, API-token
-and secret operations are owner-performed or require action-specific approval.
+Gate A and the complete plan were conditionally accepted on 2026-12-06; phase 0
+is closed. M0 PR #2 and M1 PR #4 were separately approved, released and verified
+on Vercel, at `7a839a5` and `b0ff14c` respectively.
+
+The owner separately approved local phase 1A, its protected Workers test, Access,
+hosted regressions and two-way version recovery. Workers Paid and concrete
+production preparation were separately approved on 2026-12-10.
+
+On 2026-12-18 the owner approved PR #5 head `c325a6c` against base `b0ff14c`,
+Vercel's reversible automatic-build pause, a merge commit, same-run CI and owner
+production-environment approval, then only the www Worker Custom Domain cutover.
+PR #5 was merged as `1a56d0d`, whose tree matches the approved head. The www site
+now runs on Workers. Public HTTP/TLS, owner browser checks and provider runtime
+review passed; phase 1A is complete. Temporary production approval is closed.
+Source/preview URLs remain disabled, and the separate test
+retains Worker-specific Access and its closed deployment approval.
+
+Vercel M1 and its domain attachments remain the return path for at least one
+week and afterwards until a separate removal decision. Vercel automatic builds
+remain paused while main targets Workers. The apex retains its existing Vercel
+redirect; moving it later is a separate small task. Preserve every other DNS
+record, subdomain, integration and service. Follow the private release-specific
+recovery procedure for essential regressions; a Worker version rollback alone
+does not restore Vercel routing.
 
 Gate B (verified technical foundation) and gate C (complete webshop release)
-remain open. Phase 1B webshop foundation and functional increments are not
-authorized. Do not merge the migration branch or change production. The approved
-exception permits only the separate test Worker, Workers Free, necessary Zero
-Trust Free, Worker-specific Access and the protected GitHub test environment.
-Do not enable account-wide Access, paid services, Git integrations, DNS/custom
-domains/routes or changes to existing Vercel integrations. Private-document
-repository creation and unrelated repository settings remain outside scope.
+remain open. Phase 1B and functional webshop increments are not authorized.
+Independent encrypted backup of the private specification/documents and a
+successful recovery test are prerequisites for the next broader implementation.
+Do not create a private repository, activate new services, remove Vercel projects,
+change the webshop specification or make further production/account changes
+without the required separate approval. Account, contract, payment, MFA,
+API-token and secret operations are owner-performed or individually approved.
 Keep browser-based Web3Forms; assess a shared email sender in 1B before changing it.
 
 Research uses isolated copies without production credentials. Keep architecture,

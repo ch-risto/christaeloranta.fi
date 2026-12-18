@@ -1,5 +1,40 @@
 # Verification record
 
+## Portfolio production cutover, 2026-12-18
+
+The owner approved PR #5 head `c325a6c` against base `b0ff14c`. Merge `1a56d0d`
+has exactly the approved source tree. Its [production run](https://github.com/ch-risto/christaeloranta.fi/actions/runs/50261316043)
+passed formatting, lint, typecheck, build and regressions, then visibly waited
+for the production environment's owner approval before deployment. Provider
+read-back confirmed the active version and reviewed settings. The owner confirmed
+that temporary production approval was closed after success.
+
+The public www cutover passed 633 assertions over 71 anonymous GET requests:
+four pages, 29 assets including all nine fonts and unchanged CV, CSP hashes,
+security headers, canonical/Person data, sitemaps/robots and public indexing,
+thank-you noindex, canonical redirects and query preservation, and private/build
+input 404s. TLS hostname and trust verification passed. Fresh SSR and a unique
+404 path had no Vercel origin headers or cache-hit evidence; the routing and
+active-version evidence independently support Worker origin. A successful old
+Vercel cached response alone was not treated as cutover proof.
+
+The retained Vercel M1 alias kept its expected content hash. The existing apex
+redirect retained path/query, other sampled services remained unchanged, test
+Access still challenged anonymous requests and production source URLs stayed
+disabled. No rollback was needed. No real contact message was sent by the agent.
+
+The owner confirmed home/about/contact appearance, mobile navigation, accordion
+and empty-form field errors without sending a message. This is bounded
+owner-reported browser evidence, not comprehensive accessibility certification.
+The owner reported no runtime errors and sampled CPU below the configured
+limit in the production Worker. These are bounded provider metrics, not a load
+or cold-start test. Phase 1A is complete. The owner also confirmed a successful
+real contact-form test, email receipt and the final thank-you/reload check;
+the agent sent no message.
+
+The earlier dated sections below are historical evidence; their former approval
+or deployment-waiting statements do not describe the current release.
+
 ## Accepted hosted test and production preparation, 2026-12-10
 
 The owner accepted the protected deployment at `0e9412c`, its 24/24 CI tests,

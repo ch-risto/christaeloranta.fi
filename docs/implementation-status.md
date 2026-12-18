@@ -1,77 +1,60 @@
 # Implementation status
 
-Classification: public. Updated 2026-12-10. Migration base: `b0ff14c`.
+Classification: public. Updated 2026-12-18. Portfolio release: `1a56d0d`.
 
-| Work                                      | Status                                                              |
-| ----------------------------------------- | ------------------------------------------------------------------- |
-| Phase 0                                   | Closed; owner review completed                                      |
-| Gate A: architecture and complete plan    | Conditionally accepted by owner on 2026-12-06                       |
-| M0 toolchain maintenance                  | PR #2 approved, merged and Vercel production verified at `7a839a5`  |
-| M1 site maintenance                       | PR #4 approved, merged and Vercel production verified at `b0ff14c`  |
-| 1A existing-site Cloudflare migration     | Protected test accepted; Paid runtime verified; cutover preparation |
-| Gate B: technical foundation              | Open; hosted runtime and integration verification required          |
-| Gate C: complete-scope production release | Not approved                                                        |
-| Private documentation repository          | Principle accepted; creation and access not authorized              |
-| Services and paid subscriptions           | Workers Paid authorized; other services need separate approval      |
+| Work                                      | Status                                                                      |
+| ----------------------------------------- | --------------------------------------------------------------------------- |
+| Phase 0                                   | Closed; owner review completed                                              |
+| Gate A: architecture and complete plan    | Conditionally accepted on 2026-12-06                                        |
+| M0 toolchain maintenance                  | PR #2 released and verified at `7a839a5`                                    |
+| M1 site maintenance                       | PR #4 released and verified at `b0ff14c`; retained on Vercel                |
+| 1A existing-site Cloudflare migration     | Complete; public production verified on 2026-12-18                          |
+| Gate B: technical foundation              | Open; the portfolio release does not accept webshop integrations            |
+| Gate C: complete-scope production release | Open; not approved                                                          |
+| Phase 1B webshop foundation               | Not started or authorized                                                   |
+| Private documentation continuity          | Independent encrypted backup and recovery test required before broader work |
+| Services and subscriptions                | Previously approved Workers Paid; no new services activated                 |
 
-On 2026-12-10 the owner accepted the completed protected test and separately
-authorized Workers Paid, bounded runtime checks and concrete production
-preparation. Paid was activated by the owner and verified. Per-invocation SSR/404
-checks passed without runtime errors; the earlier Free assessment remains
-historical evidence. A shared production/test deployment job is prepared and
-local checks pass. Production environment/resource readiness, routing and Vercel
-configuration must be verified before requesting the separate cutover approval.
-Phase 1A remains incomplete until the public rollout is verified.
+On 2026-12-18 the owner approved PR #5 head `c325a6c` against base `b0ff14c`,
+its merge commit, the reversible Vercel build pause, production publication and
+only the www Custom Domain cutover. The merge produced `1a56d0d`, whose tree
+matches the approved head. The [manual production run](https://github.com/ch-risto/christaeloranta.fi/actions/runs/50261316043)
+passed formatting, lint, typecheck, build and regressions, visibly waited for
+protected-environment owner approval, and then deployed that exact source.
 
-M1 preserves the existing design, removes analytics, improves browser-based
-Web3Forms and its native POST fallback, adds security headers, native accordion
-controls, a skip link and thank-you noindex. The owner reported no corrections
-after visual, mobile/navigation, keyboard, form-error, message-delivery, brief
-screen-reader and second-browser checks. These are owner-reported manual checks,
-not an automated accessibility certification. Production pages, resources, SEO,
-headers and sampled browser behavior were independently checked after release.
+The www portfolio now runs on Workers. The active version and approved runtime
+settings were read back from the provider. Temporary production approval was
+closed and confirmed by the owner; test approval remains closed. The separate
+test retains Access, and production source/preview URLs remain disabled.
 
-The owner authorized local phase 1A only after that release was verified. The
-migration replaces the Vercel adapter with the maintained Cloudflare adapter,
-keeps Node 24.23.0/npm 11.21.3 and the existing pages/components, and serves
-prerendered assets plus the SSR thank-you page in local workerd. No webshop
-integration or business logic is added. Sessions and remote bindings are disabled;
-existing images are optimized at build time without an Images binding.
+Public verification passed 633 assertions over 71 anonymous GETs: four pages,
+29 assets including nine fonts and unchanged CV, CSP hashes and security headers,
+canonical/JSON-LD/sitemaps/robots, redirects and private/unknown 404s. Fresh SSR
+and unique 404 responses support Worker origin independently of old Vercel cache
+hits. TLS trust and hostname verification passed. The owner confirmed appearance,
+mobile navigation, accordion and empty-form validation without sending a message.
+Owner-reported production metrics showed no runtime errors and sampled CPU
+below the configured limit. Phase 1A is complete. See [verification](test-report.md).
 
-Twenty-eight regressions retain all nineteen initial migration checks, including
-the thirteen M1 checks and actual workerd asset/header/error/redirect/noindex
-coverage. Five checks reject unsafe test-deployment manifests; four more cover
-production isolation, runtime limits, unreviewed configuration and target selection.
-The new dependency audit and its private triage are independent of the former
-Vercel exception. See [verification](test-report.md) for actual results and limits.
+Vercel automatic builds are paused. M1 and its domain attachments remain available
+for recovery for at least the first week and thereafter until separately approved
+for removal. The apex still uses its existing Vercel redirect, preserving path and
+query. Other DNS records, subdomains and services remain unchanged. A future apex
+redirect migration is a separate small task; Vercel must not be deleted meanwhile.
 
-Current production remains the released Vercel M1 deployment. Migration branch
-previews on Vercel intentionally fail before producing output for the wrong host;
-the existing integrations and production deployment are unchanged. CI validates
-the Cloudflare build without deployment credentials. The migration workflow now
-also defines a manual test-deploy job, guarded by exact source approval and a
-protected environment. Push and PR runs cannot execute it; environment protection
-and Access must be verified before enabling its approval marker.
+The application preserves the current design, browser Web3Forms and native POST
+fallback, build-time images, SEO and progressive enhancement. It adds no commerce,
+identity, database, payment, email or background-job integration. Sessions and
+remote bindings are disabled; only Static Assets are bound.
 
-On 2026-12-07 the owner approved the local implementation at `4665bf4` and the
-separate protected Workers Free test. The owner reported bootstrap publication;
-read-only hosted checks on 2026-12-09 confirmed anonymous Access redirects and
-the intended Worker-specific policy, disabled previews and absence of custom
-domains/routes. The owner signed in and the hosted bootstrap's denying response
-and no-store/noindex headers were verified. The owner separately approved source
-`0e9412c`. Its manual deployment passed same-run CI, visibly waited at the protected
-environment and succeeded after owner approval. Hosted page/resource/header/SEO
-checks and bounded browser regressions passed. Provider CPU and quota evidence
-was collected; adequate Free CPU margin for production remains unproven. Version
-rollback to the denying bootstrap and restoration of the same application version
-passed, including authenticated page/SSR checks and anonymous Access protection.
-The owner closed temporary deployment approval; the disabled marker was independently
-verified. The protected test remains available without authorizing another release.
-The private cutover sequence is prepared for separate review. Account/credential
-steps remain owner-performed or individually approved. Do not merge this branch
-or change production routing from this task. Gate A stays conditional; B/C stay open.
+A short owner maintenance guide and account-specific evidence are maintained
+privately. The owner also completed the real contact-message delivery test and
+confirmed receipt. Future publication still requires exact source approval,
+same-run CI and protected
+environment approval; a routine merge does not publish to Workers.
 
-Phase 1B remains unstarted. It includes a bounded decision on sharing the webshop's
-planned email integration with the contact form. Same-origin sending, server
-validation, abuse limits, privacy and accessible error states must be resolved
-before any sender replacement. No new service is activated by that planning item.
+Before any broader implementation, independently back up the private specification
+and documents with encryption and prove recovery. Ignored files are not backups.
+Private repository creation and new services require separate approval. Phase 1B
+includes the separately scoped shared-email decision; browser Web3Forms stays
+until that decision. The approved webshop specification is unchanged.
