@@ -99,11 +99,21 @@ export async function createTestCluster() {
       `CREATE ROLE atelier_migrator LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`,
     );
     await admin.query('CREATE DATABASE atelier_test OWNER atelier_migrator');
+    await admin.query(
+      'CREATE ROLE atelier_jobs LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
+    );
     return {
       root,
       pool,
       close,
       version: (await admin.query('SELECT version()')).rows[0].version,
+      runBinary: run,
+      connection: {
+        host: '127.0.0.1',
+        port,
+        user: 'atelier_test_admin',
+        database: 'atelier_test',
+      },
     };
   } catch (error) {
     // Test-only server logs contain fictional setup data and explain startup failures.

@@ -26,12 +26,19 @@ test('real PostgreSQL foundation', { timeout: 240000 }, async (t) => {
   const runtime = cluster.pool('atelier_runtime');
   // Force reuse of the same physical connection for leak/rollback tests.
   runtime.options.max = 1;
+  // Keep the accepted first migration's regression suite independent of later upgrades.
+  const baseline = path.join(cluster.root, 'baseline');
+  await mkdir(baseline);
+  await cp(
+    'migrations/0001_identity_audit.sql',
+    path.join(baseline, '0001_identity_audit.sql'),
+  );
 
   await t.test(
     'fresh migration, repeatability and restricted runtime role',
     async () => {
-      assert.equal(await migrate(owner), 1);
-      assert.equal(await migrate(owner), 0);
+      assert.equal(await migrate(owner, baseline), 1);
+      assert.equal(await migrate(owner, baseline), 0);
       const { rows } = await runtime.query(
         'SELECT rolsuper, rolbypassrls, rolcreaterole, rolcreatedb FROM pg_roles WHERE rolname=current_user',
       );
