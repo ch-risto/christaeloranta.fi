@@ -1,6 +1,7 @@
 # Application architecture
 
 Classification: public. Conditionally accepted by the owner, 2026-12-06.
+Current portfolio status updated 2026-12-18.
 
 The approved direction is one modular Astro application for the existing personal
 website and Atelier. The target uses Cloudflare Workers, Supabase PostgreSQL and
@@ -19,12 +20,18 @@ transfers, regions, recovery and hosted integration tests remain acceptance gate
 Vercel is the fallback if the foundation fails those gates; two production
 architectures will not be built in parallel.
 
-M0 and M1 were separately approved and released on Vercel. The owner accepted
-local phase 1A in PR #5 and authorized its separate protected Free test on
-2026-12-07. Worker-specific Access is an approved bounded exception for this
-portfolio test; it does not replace future webshop resource authorization.
+M0 and M1 were separately approved and released on Vercel. The owner separately
+approved and released the existing portfolio on Workers on 2026-12-18 through
+PR #5, release `1a56d0d`. Public HTTP/TLS, owner browser checks and provider
+runtime review passed; phase 1A is complete. Vercel M1 remains the
+return path and still handles the apex redirect. The separate test retains its
+Worker-specific Access, a bounded exception that does not replace future webshop
+resource authorization.
 No database, payment, email or background-job integration is activated. Existing
 images use build-time optimization; sessions and remote bindings are disabled.
-The owner separately approves other services, charges, DNS, production
-release and merging the migration into main. Full requirements, costs and operational
+The portfolio release does not accept the full technical foundation or webshop
+release: gates B/C remain open, phase 1B is unstarted, and other services,
+charges and future production changes require separate approval. Independent
+encrypted private-document backup and a recovery test precede broader work.
+Full requirements, costs and operational
 details remain private; see [documentation](README.md) and [status](implementation-status.md).

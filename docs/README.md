@@ -1,6 +1,6 @@
 # Project documentation
 
-Classification: public. Updated 2026-12-10.
+Classification: public. Updated 2026-12-18.
 
 Gate A was conditionally accepted by the owner on 2026-12-06, including the full
 implementation plan. Phase 0 is closed. M0 was approved, merged and verified on
@@ -9,10 +9,12 @@ verified. The owner accepted local phase 1A in PR #5 at `4665bf4` and authorized
 its separate protected Free test deployment on 2026-12-07. The exact updated
 source was separately approved and deployed to the protected test on 2026-12-09.
 The owner accepted the protected deployment, hosted regressions, Access and version
-recovery on 2026-12-10, then authorized Workers Paid and concrete production
-preparation. Bounded Paid runtime checks passed. Migration merge and production
-cutover remain unapproved; phase 1A is not complete until the public rollout is
-verified. Phase 1B has not started. Foundation
+recovery on 2026-12-10, then authorized Workers Paid and concrete preparation.
+On 2026-12-18 the owner separately approved PR #5's merge and the portfolio
+production cutover. The www site now runs on Workers at release `1a56d0d`;
+public HTTP/TLS, owner browser checks and provider runtime review passed.
+Phase 1A is complete. Vercel M1 remains the return path and handles
+the unchanged apex redirect. Phase 1B has not started. Foundation
 acceptance (gate B), other service activation, paid subscriptions and production
 release (gate C) remain separate approvals. The earlier local
 [compatibility experiment](https://github.com/ch-risto/christaeloranta.fi/blob/f2f9ced/research/cloudflare-poc/README.md)

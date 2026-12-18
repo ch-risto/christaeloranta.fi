@@ -1,29 +1,37 @@
-# Owner review and continuation
+# Owner review and maintenance
 
-Classification: public. Updated 2026-12-10.
+Classification: public. Updated 2026-12-18.
 
-Start with [implementation status](implementation-status.md) and obtain the
-owner-approved private specification and decision brief. Gate A and the complete
-plan are conditionally accepted. M0 PR #2 was approved, merged and its Vercel
-production release verified. M1 PR #4 was separately approved, released and
-verified at `b0ff14c`. Local phase 1A in PR #5 at `4665bf4` was accepted on
-2026-12-07; the separate protected Free test is authorized. Follow the private
-deployment guide one account step at a time. The separately approved protected
-application deployment, Access/approval gates and hosted regressions were verified
-on 2026-12-09. The version rollback/restore exercise also passed. The owner accepted
-these results on 2026-12-10 and separately authorized Workers Paid and production
-preparation. Bounded Paid runtime checks passed. Temporary deployment approval
-was closed and verified. The private cutover sequence is being completed against
-current account settings. Account/credential actions are owner-performed
-or individually approved. Migration merge and production routing remain unapproved.
-Phase 1B has not started. Web3Forms remains
-browser-based by the owner's scope decision; a same-origin sender needs its own
-decision, including the planned 1B shared-email assessment.
+The owner approved PR #5 and the portfolio production cutover on 2026-12-18.
+The www site now runs on Workers from release `1a56d0d`. Public HTTP/TLS, owner
+browser checks and provider runtime review passed. Phase 1A is complete.
+Vercel M1 is retained for recovery and still handles the apex redirect. Its
+builds are paused. Do not delete the project or domain attachments without a
+separate decision, including after the first observation week.
 
-Record the acceptance date, scope and any requested changes in the internal ADRs.
-Actual operating instructions will be written against implemented interfaces and
-verified tasks. No webshop administration interface exists yet.
+For normal maintenance, use a separate branch and reviewed PR, pass the project
+checks, then approve the merge and exact resulting main SHA for publication.
+Manual publication requires same-run CI and protected-environment owner approval.
+Close the temporary approval marker afterwards, read back the active version and
+settings, and verify the public site and runtime metrics. A routine merge does
+not publish to Workers. Account-specific steps and the short maintenance guide
+remain private; see [deployment](deployment.md).
 
-Permanent private document storage is not provisioned. The local ignored
-materials need an owner-approved independent backup and explicit access in any
-cloud-agent environment. See [information classification](information-classification.md).
+During the first week, monitor availability, SSR/errors, CPU, traffic and usage,
+check the retained Vercel return path and review any cost notifications. Verify
+which alerts are actually enabled. Renew the scoped deployment token before its
+expiry and verify the replacement before retiring the old one. Use the private
+release-specific recovery procedure during incidents. The owner performs one
+real contact-form delivery test and records the result privately; automated
+fixtures and empty-form validation do not prove external email receipt.
+
+Browser Web3Forms remains by the owner's scope decision. Phase 1B includes the
+separate decision about sharing the planned email integration; no sender or
+webshop service is activated by this portfolio release. No webshop administration
+interface exists yet. Gates B/C remain open, and phase 1B has not started.
+
+Before broader work, create an owner-approved independent encrypted backup of
+the private specification and documents and prove recovery. Ignored local files
+are not backups. Permanent private storage and its access require separate
+approval; a public clone does not contain these documents. See
+[information classification](information-classification.md).

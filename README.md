@@ -9,7 +9,7 @@ Personal website of Christa Eloranta — developer, designer, and maker. Live at
 | [Astro](https://astro.build)                                     | Ships minimal JavaScript by default, making the site fast without sacrificing a component-based workflow.    |
 | [Tailwind CSS v4](https://tailwindcss.com)                       | Utility-first CSS that keeps styles close to markup and removes the need for a separate design-system layer. |
 | [TypeScript](https://www.typescriptlang.org)                     | Catches mistakes at edit time instead of at runtime.                                                         |
-| [Cloudflare Workers](https://developers.cloudflare.com/workers/) | Target runtime on this local migration branch, using the Astro adapter and Static Assets.                    |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/) | Production runtime, using the Astro adapter and Static Assets.                                               |
 | ESLint + Prettier + Husky                                        | Consistent code style enforced automatically on every commit.                                                |
 
 ## Project structure
@@ -80,11 +80,12 @@ security values and runtime tests in sync. The observed public HSTS scope is
 preserved. Existing images are optimized during the build; the portfolio needs
 no Images, KV, database, session or secret binding.
 
-The released M1 site remains on Vercel. The owner accepted the local migration
-in PR #5 at `4665bf4` and authorized a separate protected Free test on 2026-12-07.
-Hosted setup and verification are pending. The committed application configuration
-keeps workers.dev and preview URLs disabled; only the guarded manual test job
-generates a manifest enabling the protected test hostname. Vercel branch previews
-intentionally stop with a clear wrong-host build error. Migration merge and
-production cutover still require separate approval; see
+The owner approved PR #5 and the portfolio production cutover on 2026-12-18.
+The www site now runs on Workers from release commit `1a56d0d`, after successful
+same-run CI and protected-environment owner approval. Public HTTP/TLS, owner
+browser checks and provider runtime review passed. Phase 1A is complete.
+Vercel M1 is retained as the return path and still handles the apex redirect.
+Its automatic builds are paused. Workers source and preview URLs remain disabled;
+the separate test hostname remains protected by Access. Phase 1B has not started
+and gates B/C remain open. See [status](docs/implementation-status.md) and
 [deployment](docs/deployment.md).

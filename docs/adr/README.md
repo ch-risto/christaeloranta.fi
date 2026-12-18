@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Classification: public. Updated 2026-12-10.
+Classification: public. Updated 2026-12-18.
 
 The owner conditionally accepted gate A on 2026-12-06: the architecture and full
 implementation plan. The private ADRs record the exact accepted principles,
@@ -10,8 +10,12 @@ M0 and M1 maintenance were separately released. Local phase 1A at `4665bf4` was
 accepted on 2026-12-07; a separate protected Free test, including Worker-specific
 Access as a bounded exception, was authorized. The owner accepted the hosted test
 and recovery results on 2026-12-10 and separately authorized Workers Paid and
-concrete production preparation. Migration merge, production cutover and phase
-1B remain unapproved. The private ADR records the exact scope and remaining gate.
+concrete preparation. On 2026-12-18 the owner separately approved PR #5's merge
+and the portfolio production cutover. Release `1a56d0d` now serves www on Workers;
+public HTTP/TLS, owner browser checks and provider runtime review passed.
+Phase 1A is complete. The private ADR records approval, evidence and recovery scope.
+Phase 1B has not started, gates B/C remain open, and independent encrypted
+private-document backup with a recovery test precedes broader work.
 
 Record the approval date, scope, conditions and supporting evidence. Mark only
 decisions actually accepted by the owner as accepted; retain proposed status for
