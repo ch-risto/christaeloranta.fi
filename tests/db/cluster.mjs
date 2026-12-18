@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
@@ -70,7 +70,7 @@ export async function createTestCluster() {
       '-l',
       path.join(root, 'postgres.log'),
       '-o',
-      `-h 127.0.0.1 -p ${port}`,
+      `-h 127.0.0.1 -p ${port}${process.platform === 'win32' ? '' : ' -c unix_socket_directories='}`,
       'start',
       '-w',
     ]);
@@ -102,14 +102,21 @@ export async function createTestCluster() {
       version: (await admin.query('SELECT version()')).rows[0].version,
     };
   } catch (error) {
+    // Test-only server logs contain fictional setup data and explain startup failures.
+    const log = await readFile(path.join(root, 'postgres.log'), 'utf8').catch(
+      () => '',
+    );
+    const setupError = new Error(`Isolated PostgreSQL setup failed. ${log}`, {
+      cause: error,
+    });
     try {
       await close();
     } catch (cleanupError) {
       throw new AggregateError(
-        [error, cleanupError],
+        [setupError, cleanupError],
         'Test cluster setup and cleanup failed',
       );
     }
-    throw error;
+    throw setupError;
   }
 }
