@@ -80,7 +80,7 @@ CREATE POLICY definer_audit_append ON atelier.audit_events FOR INSERT TO CURRENT
 
 CREATE FUNCTION atelier.activate_admin_session(lifetime_seconds integer, idle_seconds integer, mfa_freshness_seconds integer) RETURNS boolean
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
-DECLARE m atelier.admin_memberships;
+DECLARE m atelier.admin_memberships; activated_at timestamptz;
 BEGIN
   IF lifetime_seconds <= 0 OR idle_seconds <= 0 OR idle_seconds > lifetime_seconds OR mfa_freshness_seconds <= 0 THEN
     RAISE EXCEPTION 'Invalid session policy' USING ERRCODE = '22023';
@@ -95,10 +95,11 @@ BEGIN
     OR NOT EXISTS (SELECT 1 FROM auth.sessions p WHERE p.user_id = m.subject
       AND p.id::text = current_setting('atelier.session_id', true) AND p.created_at >= m.sessions_valid_after)
   THEN RETURN false; END IF;
-  INSERT INTO atelier.admin_sessions(provider_session_id, subject, access_revision, expires_at, idle_expires_at, idle_seconds)
-    VALUES (current_setting('atelier.session_id')::uuid, m.subject, m.access_revision,
-      clock_timestamp() + make_interval(secs => lifetime_seconds),
-      clock_timestamp() + make_interval(secs => idle_seconds), idle_seconds)
+  activated_at := clock_timestamp();
+  INSERT INTO atelier.admin_sessions(provider_session_id, subject, access_revision, created_at, expires_at, idle_expires_at, idle_seconds)
+    VALUES (current_setting('atelier.session_id')::uuid, m.subject, m.access_revision, activated_at,
+      activated_at + make_interval(secs => lifetime_seconds),
+      activated_at + make_interval(secs => idle_seconds), idle_seconds)
     ON CONFLICT DO NOTHING;
   RETURN atelier.authorized_admin();
 END $$;

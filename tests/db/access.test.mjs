@@ -320,10 +320,32 @@ test(
           ),
           AccessDenied,
         );
+        const equalBoundsSession = '30000000-0000-0000-0000-000000000006';
+        await maintenance.query(
+          'INSERT INTO auth.sessions(id,user_id) VALUES($1,$2)',
+          [equalBoundsSession, subject],
+        );
+        await activateAdmin(
+          runtime,
+          auth,
+          await f.token({ session_id: equalBoundsSession }),
+          600,
+          600,
+          60,
+        );
+        assert.equal(
+          (
+            await maintenance.query(
+              'SELECT expires_at=idle_expires_at AS same FROM atelier.admin_sessions WHERE provider_session_id=$1',
+              [equalBoundsSession],
+            )
+          ).rows[0].same,
+          true,
+        );
         for (const [sid, expiry] of [
           [
             '30000000-0000-0000-0000-000000000004',
-            "created_at=clock_timestamp()-interval '2 hours',expires_at=clock_timestamp()-interval '1 hour',idle_expires_at=clock_timestamp()-interval '1 hour'",
+            "created_at=statement_timestamp()-interval '2 hours',expires_at=statement_timestamp()-interval '1 hour',idle_expires_at=statement_timestamp()-interval '1 hour'",
           ],
           [
             '30000000-0000-0000-0000-000000000005',

@@ -11,9 +11,8 @@ passed in local workerd with the Images emulator. The built combined Astro
 Worker accepted a local scheduled event with integrations disabled; foundation
 HTTP paths remained 404 without protected-test configuration.
 
-The database suites passed on disposable PostgreSQL 17rc1 clusters: the full
-26-test run and the subsequently expanded seven-test access suite. Together the
-current 27 database tests cover baseline and upgrade migrations, RLS/roles,
+All 27 database tests passed on disposable PostgreSQL 17rc1 clusters. They
+cover baseline and upgrade migrations, RLS/roles,
 live provider/application sessions, absolute/idle expiry, MFA freshness,
 revocation/reopening, resource scopes and one-time link exchange, concurrent job
 leases/fencing/retry, durable webhook receipt/application, private media access,
@@ -29,6 +28,12 @@ customer workflow or functional commerce acceptance in this increment.
 No external service, hosted binding or schedule was activated. The draft PR's
 checks identify the exact Linux revision; the earlier database-only CI below is
 not evidence for the expanded foundation.
+
+The first Linux run passed all 41 application tests but exposed timestamp
+precision in the expiry fixture. Session creation now derives both expiry
+bounds from one timestamp, including the supported equal-bound policy; the
+fixture likewise uses one statement timestamp. The full Windows database suite
+passed after this correction. The PR checks track the corrected Linux result.
 
 ## First local database foundation increment, 2026-12-18
 
