@@ -82,13 +82,22 @@ Windows otherwise checks `C:\Program Files\PostgreSQL\17\bin`, and Unix uses
 `pg_config --bindir`. CI uses the Ubuntu runner's PostgreSQL 16 binaries.
 Do not install or change a global database service automatically.
 
-The first database foundation is internal and has no HTTP routes or hosted
-binding. `scripts/migrate.mjs` exports a checksum-checked transactional migration
-runner; provision the restricted `atelier_runtime` role separately in an approved
-environment and supply an owner connection to migrations. The owner connection
-is rejected by application transactions. `withTransaction` accepts only internal
-server authentication context; it does not verify identities or perform MFA.
-Managed authentication and hosted TLS/Hyperdrive/RLS checks are still required.
+The local foundation has no hosted binding or active schedule. Its combined
+Astro Worker delegates ordinary traffic to Astro; protected integration probes
+require explicit test configuration. `scripts/migrate.mjs` exports a
+checksum-checked transactional migration runner. Provision restricted application,
+jobs and migration roles separately in an approved environment. Migration 0002
+requires the provider-owned Auth session table and narrow migration-owner read
+permission; it never creates or replaces provider Auth tables. Disposable tests
+create an explicit fictional stand-in. Never apply these migrations to an
+unreviewed or production database.
+
+`withTransaction` accepts internal server context. Managed signature/identity
+verification, current application authorization and RLS are separate layers;
+calling the transaction helper alone does not authenticate anyone. Tests cover
+local signed identity/MFA contracts, revocable access, durable events, media
+boundaries and dump/restore. Real provider MFA/recovery, hosted TLS/Hyperdrive,
+Storage, webhook delivery, email, Cron and independent monitoring remain gates.
 
 The current form uses Web3Forms directly from the browser, including a native
 POST fallback. Its browser validation, timeout and honeypot are not server-side

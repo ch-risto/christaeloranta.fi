@@ -1,0 +1,9 @@
+{
+  "name": "atelier-foundation-local-fixture",
+  "main": "foundation-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "images": { "binding": "IMAGES" },
+}

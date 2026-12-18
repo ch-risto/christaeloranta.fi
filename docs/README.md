@@ -16,7 +16,9 @@ public HTTP/TLS, owner browser checks and provider runtime review passed.
 Phase 1A is complete. Vercel M1 remains the return path and handles
 the unchanged apex redirect. Local phase 1B was authorized on 2026-12-18,
 conditional on verified encrypted private-document backup and recovery. Both
-passed on 2026-12-18; local foundation work is in progress. Foundation
+passed on 2026-12-18. The first local database increment was accepted as the
+development basis; local identity, access and integration foundations are now
+under verification in draft PR #9. Foundation
 acceptance (gate B), other service activation, paid subscriptions and production
 release (gate C) remain separate approvals. The earlier local
 [compatibility experiment](https://github.com/ch-risto/christaeloranta.fi/blob/f2f9ced/research/cloudflare-poc/README.md)

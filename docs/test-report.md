@@ -1,5 +1,35 @@
 # Verification record
 
+## Local identity and integration foundations, 2026-12-18
+
+The isolated public-source export passed formatting, lint, typecheck (61 files,
+zero diagnostics) and build on Windows. The 41 local tests passed, including
+the existing site/deployment regressions, managed Auth/TOTP SDK contracts,
+stream/body limits, and an approved-only monitoring transport fixture. Auth JWKS
+verification, Stripe WebCrypto and actual raster re-encoding/EXIF removal also
+passed in local workerd with the Images emulator. The built combined Astro
+Worker accepted a local scheduled event with integrations disabled; foundation
+HTTP paths remained 404 without protected-test configuration.
+
+The database suites passed on disposable PostgreSQL 17rc1 clusters: the full
+26-test run and the subsequently expanded seven-test access suite. Together the
+current 27 database tests cover baseline and upgrade migrations, RLS/roles,
+live provider/application sessions, absolute/idle expiry, MFA freshness,
+revocation/reopening, resource scopes and one-time link exchange, concurrent job
+leases/fencing/retry, durable webhook receipt/application, private media access,
+scheduler health and real dump/restore with fictional file manifests. Recovery
+quarantines old jobs, holds new work and replays revocations/removals. The fake
+provider session table and transport fixtures never replace a hosted provider.
+
+These are local results. Hosted Auth recovery, actual provider webhook/email
+delivery, TLS/Hyperdrive/cache/roles, bucket policies, Images/phone/quotas,
+real Cron/interruption, independent backup/monitoring and measured recovery remain
+open gate B requirements. There is no checkout/order/payment fulfillment,
+customer workflow or functional commerce acceptance in this increment.
+No external service, hosted binding or schedule was activated. The draft PR's
+checks identify the exact Linux revision; the earlier database-only CI below is
+not evidence for the expanded foundation.
+
 ## First local database foundation increment, 2026-12-18
 
 In the updated isolated source export, `format:check`, lint, typecheck

@@ -52,6 +52,10 @@ successful recovery test. Both were verified on 2026-12-18; local 1B is now
 authorized and in progress, without further general start approval. Dependent functional webshop
 increments wait for gate B acceptance; hosted tests and releases need their
 separate approvals.
+The owner accepted the first local 1B database increment as the development
+basis and explicitly authorized continued local identity/MFA, resource access
+and the remaining independent 1B foundations. Continue these without local
+increment approval pauses; group external activation needs and costs for review.
 Do not create a private repository, activate new services, remove Vercel projects,
 change the approved webshop requirements or make further production/account changes
 without the required separate approval. Account, contract, payment, MFA,
