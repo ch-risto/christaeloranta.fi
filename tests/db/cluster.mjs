@@ -81,6 +81,10 @@ export async function createTestCluster() {
         port,
         user,
         database,
+        // Never consult a developer's PGPASSWORD/.pgpass, PGSSLMODE or PGOPTIONS.
+        password: 'fictional-test-only',
+        ssl: false,
+        options: '',
         max: 2,
         connectionTimeoutMillis: 3000,
       });

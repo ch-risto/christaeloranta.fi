@@ -12,9 +12,12 @@ loopback cluster; they do not connect to existing databases or use production
 credentials.
 
 The installed local binary reports PostgreSQL **17rc1**. This is bounded local
-evidence, not acceptance of a production database version. CI is configured to
-repeat the checks with the Ubuntu runner's stable PostgreSQL 16 binaries; that
-new Linux run has not been performed. No Supabase/Hyperdrive/TLS or managed
+evidence, not acceptance of a production database version. At source `d148466`,
+[Linux CI 50341753365](https://github.com/ch-risto/christaeloranta.fi/actions/runs/50341753365)
+passed locked installation, formatting, lint, typecheck, build, 28 Worker tests
+and all 10 database checks on PostgreSQL **16.16**. Deployment was skipped.
+The first Linux attempt exposed a fixture startup dependency on the system
+socket directory; the fixture now uses only loopback TCP. No Supabase/Hyperdrive/TLS or managed
 login/MFA integration has been verified. Internal transaction actor fixtures
 are not identity verification. Gate B remains open and phase 1B is incomplete.
 

@@ -69,10 +69,17 @@ The first local database increment provides checksum-checked transactional
 migrations, an internal transaction boundary, a restricted runtime role and
 RLS-protected membership/audit tables. Its 10 real PostgreSQL checks and the
 28 existing local Worker regressions passed, alongside formatting, lint,
-typecheck and build. The local binary is 17rc1; CI on stable PostgreSQL 16 and
-all hosted integration gates are still unverified. No managed login/MFA,
+typecheck and build. The local binary is 17rc1; source `d148466` also passed
+[Linux CI](https://github.com/ch-risto/christaeloranta.fi/actions/runs/50341753365)
+including PostgreSQL 16.16, with deployment skipped. All hosted integration
+gates remain unverified. No managed login/MFA,
 customer authorization, payment, media, jobs or email foundation is complete.
 Next: verified managed identity and revocable server authorization, then the
 approved inbox/outbox and integration foundations. No further general local
 start approval is required; external service/account and release approvals remain
 separate. Dependent functional stages wait for gate B.
+
+The bounded shared-email assessment is recorded privately. It recommends a
+future common sender after the email/abuse/delivery gates; browser Web3Forms
+remains active. The first database increment is reviewable in
+[draft PR #9](https://github.com/ch-risto/christaeloranta.fi/pull/9).
